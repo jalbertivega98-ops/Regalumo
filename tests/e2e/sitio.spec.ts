@@ -24,7 +24,10 @@ const SEO = [
 
 test("la portada muestra eslogan, productos y precios", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByText("Crea algo único", { exact: false }).first()).toBeVisible();
+  await expect(page.locator("h1")).toContainText("Un regalo único");
+  // Los tres regalos están arriba, con su botón visible también en el móvil.
+  for (const href of ["/crear/periodico", "/crear/escape-room", "/crear/libro-colorear"])
+    await expect(page.locator(`section:first-of-type a[href="${href}"]`).first()).toBeVisible();
   for (const price of ["6,99", "9,99", "7,99", "19,99"]) await expect(page.getByText(price).first()).toBeVisible();
   expect(await page.locator('script[type="application/ld+json"]').count()).toBeGreaterThan(0);
 });
