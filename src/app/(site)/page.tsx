@@ -35,10 +35,34 @@ const STEPS = [
   { n: "4", t: "Descarga y regala", d: "PDF en alta calidad para imprimir o enviar el mismo día." },
 ];
 
-const PICK = [
-  { id: "newspaper", icon: "📰", label: "Periódico", bg: "bg-coral/15" },
-  { id: "escape", icon: "🗝️", label: "Escape room", bg: "bg-violet/15" },
-  { id: "coloring", icon: "🖍️", label: "Colorear", bg: "bg-mint/15" },
+const HERO_PRODUCTS = [
+  {
+    id: "newspaper",
+    label: "Periódico",
+    line: "Su historia en la portada de un periódico.",
+    img: "/samples/home-periodico.webp",
+    alt: "Ejemplo de periódico personalizado: «¡Marta cumple 40 años!»",
+    bg: "bg-[#F6F1E4]",
+    fit: "object-cover object-top",
+  },
+  {
+    id: "escape",
+    label: "Escape room",
+    line: "Un juego de acertijos para jugar en casa.",
+    img: "/samples/escape/portada-navidad.webp",
+    alt: "Portada de un escape room de Navidad para imprimir",
+    bg: "bg-violet/15",
+    fit: "object-contain p-1.5",
+  },
+  {
+    id: "coloring",
+    label: "Libro para colorear",
+    line: "Sus fotos convertidas en láminas para pintar.",
+    img: "/samples/home-colorear.webp",
+    alt: "Foto de un gato y la misma foto convertida en lámina para colorear",
+    bg: "bg-mint/15",
+    fit: "object-cover",
+  },
 ] as const;
 
 const OCCASIONS = ["Cumpleaños", "Bodas", "Jubilaciones", "Aniversarios", "Día de la Madre", "Día del Padre", "Navidad", "Fiestas infantiles", "Despedidas", "Mascotas"];
@@ -65,13 +89,12 @@ export default async function Home() {
         }}
       />
 
-      {/* HERO */}
+      {/* HERO: los tres regalos con foto real y botón visible, para que se elija nada más entrar */}
       <section className="relative overflow-hidden">
         <div aria-hidden className="blob pointer-events-none absolute -right-24 -top-24 size-[28rem] rounded-full bg-sun/40 blur-3xl" />
         <div aria-hidden className="blob pointer-events-none absolute -left-32 top-40 size-96 rounded-full bg-coral/25 blur-3xl [animation-delay:-5s]" />
-        <div aria-hidden className="blob pointer-events-none absolute bottom-0 left-1/2 size-80 rounded-full bg-violet/15 blur-3xl [animation-delay:-9s]" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 pb-14 pt-8 sm:px-6 md:grid-cols-[1.1fr_1fr] md:pt-14 lg:min-h-[calc(100svh-68px)] lg:gap-14 lg:py-12">
-          <div className="animate-rise">
+        <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-5 sm:px-6 md:pt-8 lg:pb-16">
+          <div className="animate-rise max-w-3xl">
             {christmas ? (
               <Link
                 href="/regalos-de-navidad-personalizados"
@@ -90,60 +113,52 @@ export default async function Home() {
                 Pruébalo gratis, sin registro
               </p>
             )}
-            <h1 className="mt-5 font-display text-[2.75rem] font-black leading-[1.02] tracking-tight sm:text-6xl xl:text-7xl">
-              Crea algo{" "}
+            <h1 className="mt-3 font-display text-[2.1rem] font-black leading-[1.05] tracking-tight sm:mt-5 sm:text-5xl xl:text-6xl">
+              Un regalo{" "}
               <span className="squiggle">
                 <span className="text-gradient">único</span>
-              </span>
-              .<br /> Sorprende a alguien especial.
+              </span>{" "}
+              con sus fotos, listo hoy.
             </h1>
-            <p className="mt-5 max-w-xl text-lg text-ink-soft xl:text-xl">
-              Un periódico con su historia en portada, un escape room para su cumpleaños o un libro para colorear con sus fotos. Lo diseñas en minutos, lo ves antes de pagar y lo descargas al instante.
+            <p className="mt-2 text-ink-soft sm:mt-4 sm:text-lg">
+              Elige uno y pruébalo gratis: ves el resultado con tus fotos antes de pagar y lo descargas al momento.
             </p>
-
-            <p className="mt-7 text-sm font-bold uppercase tracking-widest text-ink-soft">1. Elige qué quieres regalar</p>
-            <div className="mt-3 grid grid-cols-3 gap-2 sm:gap-3">
-              {PICK.map((p, i) => (
-                <Link
-                  key={p.id}
-                  href={PRODUCTS[p.id].editorPath}
-                  className={`group relative flex flex-col items-center gap-1 rounded-2xl border-2 border-transparent bg-white p-3 text-center shadow-sm transition hover:-translate-y-1 hover:border-ink hover:shadow-lg sm:p-4 animate-rise`}
-                  style={{ animationDelay: `${200 + i * 90}ms` }}
-                >
-                  <span aria-hidden className={`grid size-12 place-items-center rounded-2xl text-2xl transition-transform group-hover:-rotate-6 group-hover:scale-110 sm:size-14 sm:text-3xl ${p.bg}`}>
-                    {p.icon}
-                  </span>
-                  <span className="mt-1 font-display text-[15px] font-bold leading-tight sm:text-lg">{p.label}</span>
-                  <span className="text-xs text-ink-soft sm:text-sm">{formatEur(prices[p.id])}</span>
-                  <span className="mt-1 hidden rounded-full bg-ink px-2.5 py-1 text-xs font-bold text-white transition group-hover:bg-coral sm:inline-block">Probar gratis</span>
-                </Link>
-              ))}
-            </div>
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-              <a href="#ejemplos" className="font-bold underline decoration-sun decoration-[3px] underline-offset-4 hover:decoration-coral">Ver ejemplos reales ↓</a>
-              <span className="text-ink-soft">Pago único · PDF de alta calidad · Packs de 3 por {formatEur(prices.pack)}</span>
-            </div>
           </div>
-          <div className="relative mx-auto h-[360px] w-full max-w-sm sm:h-[440px] sm:max-w-md xl:h-[540px] xl:max-w-lg" aria-label="Ejemplos de regalos creados con REGALUMO">
-            <div className="absolute left-0 top-0 w-[62%] animate-float" style={{ ["--r" as string]: "-5deg" }}>
-              <div className="rotate-[-5deg] overflow-hidden rounded-md transition-transform duration-500 hover:rotate-0 hover:scale-105">
-                <NewspaperShowcaseStatic />
-              </div>
-            </div>
-            <div className="absolute right-0 top-10 w-[46%] animate-float [animation-delay:1.5s]" style={{ ["--r" as string]: "6deg" }}>
-              <div className="relative aspect-[3/4] rotate-[6deg] overflow-hidden rounded-2xl bg-white shadow-xl transition-transform duration-500 hover:rotate-0 hover:scale-105">
-                <Image src="/samples/coffee-sencillo.webp" alt="Lámina para colorear generada desde una foto" fill priority sizes="(min-width: 1280px) 260px, 220px" className="object-cover" />
-              </div>
-            </div>
-            <div className="absolute bottom-0 right-6 w-[58%] animate-float [animation-delay:3s]" style={{ ["--r" as string]: "-2deg" }}>
-              <div className="rotate-[-2deg] rounded-2xl bg-ink p-4 text-white shadow-xl transition-transform duration-500 hover:rotate-0 hover:scale-105 xl:p-5">
-                <p className="text-[11px] font-bold tracking-widest text-sun">ESCAPE ROOM · PIRATAS</p>
-                <p className="font-display text-lg font-bold leading-tight xl:text-xl">El tesoro de la isla Brumosa</p>
-                <p className="mt-2 rounded-lg bg-white/10 p-2 text-center font-black tracking-[0.3em]">L C A N A</p>
-                <p className="mt-1 text-center text-xs text-white/70">¿Qué palabra es?</p>
-              </div>
-            </div>
-            <span aria-hidden className="absolute -left-2 bottom-16 rotate-[-10deg] rounded-full bg-sun px-3 py-1.5 text-sm font-black shadow-lg animate-float [animation-delay:2s]">¡Vista previa gratis!</span>
+
+          <ul className="mt-5 grid gap-3 sm:mt-8 md:grid-cols-3 md:gap-5">
+            {HERO_PRODUCTS.map((p, i) => (
+              <li key={p.id} className="animate-rise" style={{ animationDelay: `${120 + i * 90}ms` }}>
+                <Link
+                  href={PRODUCTS[p.id].editorPath}
+                  className="group flex h-full items-center gap-3 rounded-3xl border-2 border-transparent bg-white p-2.5 shadow-sm transition hover:-translate-y-1 hover:border-ink hover:shadow-lg md:flex-col md:items-stretch md:gap-0 md:p-3"
+                >
+                  <span className={`relative block aspect-square w-24 shrink-0 overflow-hidden rounded-2xl sm:w-28 md:aspect-[16/10] md:w-full ${p.bg}`}>
+                    <Image
+                      src={p.id === "escape" && !christmas ? "/samples/escape/portada-piratas.webp" : p.img}
+                      alt={p.id === "escape" && !christmas ? "Portada de un escape room de piratas para imprimir" : p.alt}
+                      fill
+                      priority={i === 0}
+                      sizes="(min-width: 768px) 33vw, 112px"
+                      className={`${p.fit} transition-transform duration-500 group-hover:scale-105`}
+                    />
+                  </span>
+                  <span className="flex min-w-0 flex-1 flex-col md:mt-3 md:px-1">
+                    <span className="flex items-baseline justify-between gap-2">
+                      <span className="font-display text-lg font-bold leading-tight sm:text-xl">{p.label}</span>
+                      <span className="shrink-0 text-sm font-semibold text-ink-soft">{formatEur(prices[p.id])}</span>
+                    </span>
+                    <span className="mt-0.5 text-sm leading-snug text-ink-soft md:mb-3">{p.line}</span>
+                    <span className="mt-2 inline-flex w-fit items-center gap-1 rounded-full bg-coral px-3.5 py-1.5 text-sm font-bold text-white transition group-hover:bg-ink md:mt-auto">
+                      Pruébalo gratis <span aria-hidden>→</span>
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+            <a href="#ejemplos" className="font-bold underline decoration-sun decoration-[3px] underline-offset-4 hover:decoration-coral">Ver ejemplos reales ↓</a>
+            <span className="text-ink-soft">Pago único · PDF de alta calidad · Los 3 por {formatEur(prices.pack)}</span>
           </div>
         </div>
       </section>
@@ -308,28 +323,4 @@ export default async function Home() {
 function isChristmasSeason(d: Date) {
   const m = d.getMonth();
   return (m === 10 && d.getDate() >= 15) || m === 11 || (m === 0 && d.getDate() <= 6);
-}
-
-/** Miniatura estática del periódico para la cabecera (sin interacción). */
-function NewspaperShowcaseStatic() {
-  return (
-    <div className="bg-[#F6F1E4] p-4 shadow-2xl">
-      <p className="border-b border-ink pb-1 text-[8px] uppercase tracking-wider">Edición especial nº 40 · Valencia</p>
-      <p className="mt-1 border-b-[3px] border-ink pb-1 text-center font-serif text-2xl font-black leading-none" style={{ fontFamily: "UnifrakturMaguntia, serif" }}>
-        El Diario de Marta
-      </p>
-      <p className="mt-2 text-center font-display text-[22px] font-black leading-tight">¡Marta cumple 40 años!</p>
-      <div className="mt-2 grid grid-cols-[1.5fr_1fr] gap-2">
-        <div className="relative aspect-[4/3] overflow-hidden">
-          <Image src="/samples/chelsea.webp" alt="" fill sizes="200px" className="object-cover grayscale" priority />
-        </div>
-        <div className="space-y-1">
-          {Array.from({ length: 9 }).map((_, i) => (
-            <div key={i} className="h-1 rounded bg-ink/25" style={{ width: `${70 + ((i * 13) % 30)}%` }} />
-          ))}
-        </div>
-      </div>
-      <p className="mt-2 text-[9px] italic">«La mejor fiesta es la que se comparte.»</p>
-    </div>
-  );
 }
