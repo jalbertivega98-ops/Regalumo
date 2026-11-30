@@ -1,7 +1,7 @@
 import { config } from "./config";
 import { getStore } from "./store";
 import { sha256, sign, verify } from "./security/tokens";
-import { PACK, PRODUCTS, formatEur } from "./products/catalog";
+import { formatEur, skuName } from "./products/catalog";
 import { DOWNLOAD_DAYS, downloadExpired, orderToken, type Order } from "./payments/orders";
 
 /**
@@ -60,7 +60,7 @@ export const myOrdersUrl = (email: string) => `${config.siteUrl}/mis-pedidos?t=$
 export function orderSummary(o: Order) {
   return {
     id: o.id,
-    name: o.sku === "pack" ? PACK.name : PRODUCTS[o.sku].name,
+    name: skuName(o.sku),
     total: formatEur(o.amountCents),
     date: o.paidAt || o.createdAt,
     status: o.status,

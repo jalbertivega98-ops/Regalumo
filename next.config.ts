@@ -7,12 +7,27 @@ const nextConfig: NextConfig = {
   // Las fuentes del PDF se leen desde disco en las funciones del servidor.
   outputFileTracingIncludes: {
     "/api/**/*": ["./assets/fonts/**/*", "./assets/samples/**/*", "./assets/models/**/*", "./node_modules/onnxruntime-node/bin/napi-v6/linux/x64/libonnxruntime.so.1"],
+    // Vídeo mágico: ffmpeg (montaje), la música de fondo y el logo del cierre.
+    // Solo en las rutas que hacen avanzar los trabajos de vídeo (el binario pesa ~77 MB).
+    ...Object.fromEntries(
+      ["/api/webhooks/stripe", "/api/webhooks/heygen", "/api/dev/mock-pay", "/api/orders/*", "/api/cron/cleanup", "/api/admin/video"].map((r) => [
+        r,
+        ["./node_modules/ffmpeg-static/ffmpeg", "./assets/video/**/*", "./assets/fonts/**/*", "./public/icon.svg"],
+      ]),
+    ),
     // Imágenes para compartir: se generan al compilar, pero por si se regeneran en el servidor.
-    "/og/**/*": ["./assets/fonts/fraunces-latin-900-normal.woff", "./assets/fonts/inter-latin-800-normal.woff", "./public/icon.svg"],
+    "/og/**/*": [
+      "./assets/fonts/fraunces-latin-900-normal.woff",
+      "./assets/fonts/inter-latin-800-normal.woff",
+      "./assets/fonts/playfair-display-latin-900-normal.woff",
+      "./assets/fonts/playfair-display-latin-400-italic.woff",
+      "./assets/fonts/inter-latin-600-normal.woff",
+      "./public/icon.svg",
+    ],
     "/apple-icon": ["./public/icon.svg"],
   },
   // Motor ONNX nativo (separar sujeto y fondo en las láminas). Solo hace falta el binario de Linux x64.
-  serverExternalPackages: ["onnxruntime-node"],
+  serverExternalPackages: ["onnxruntime-node", "ffmpeg-static"],
   outputFileTracingExcludes: {
     "/**/*": [
       "./node_modules/onnxruntime-node/bin/napi-v6/darwin/**",

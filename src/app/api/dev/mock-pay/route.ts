@@ -4,6 +4,8 @@ import { checkOrderToken, fulfillOrder, type Order } from "@/lib/payments/orders
 import { getStore } from "@/lib/store";
 import { HttpError } from "@/lib/projects";
 
+export const maxDuration = 300;
+
 /** Pago SIMULADO para desarrollo y pruebas automáticas. Desactivado siempre en producción. */
 export const POST = handle(async (req: Request) => {
   if (!config.mockPayments) throw new HttpError(404, "No disponible");

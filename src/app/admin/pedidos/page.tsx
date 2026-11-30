@@ -1,6 +1,6 @@
 import { getStore } from "@/lib/store";
 import { orderUrl, type Order } from "@/lib/payments/orders";
-import { PACK, PRODUCTS, formatEur } from "@/lib/products/catalog";
+import { formatEur, skuName } from "@/lib/products/catalog";
 import { Table, fmtDate } from "@/components/admin/ui";
 
 const STATUS: Record<string, string> = { paid: "Pagado", pending: "Pendiente", failed: "Fallido", refunded: "Reembolsado" };
@@ -15,7 +15,7 @@ export default async function Pedidos() {
         rows={orders.map((o) => [
           fmtDate(o.createdAt),
           <code key="id" className="text-xs">{o.id}</code>,
-          o.sku === "pack" ? PACK.name : PRODUCTS[o.sku].name,
+          skuName(o.sku),
           formatEur(o.amountCents),
           STATUS[o.status] ?? o.status,
           o.provider === "mock" ? "Simulado" : o.livemode ? "Stripe real" : "Stripe prueba",

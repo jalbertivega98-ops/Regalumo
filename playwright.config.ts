@@ -23,6 +23,7 @@ export default defineConfig({
     reuseExistingServer: false,
     env: {
       PAYMENTS_MODE: "mock",
+      VIDEO_MODE: "mock",
       APP_SECRET: "e2e-secret",
       ADMIN_PASSWORD: "e2e-admin",
       NEXT_PUBLIC_SITE_URL: `http://localhost:${PORT}`,
