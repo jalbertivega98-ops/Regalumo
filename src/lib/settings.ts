@@ -1,5 +1,5 @@
 import { getStore } from "./store";
-import { PACK, PRODUCTS, type SkuId } from "./products/catalog";
+import { PACK, PRODUCTS, VIDEO_MIN_PRICE_CENTS, VIDEO_PLANS, isVideoSku, type SkuId } from "./products/catalog";
 
 export type Prices = Record<SkuId, number>;
 
@@ -9,6 +9,9 @@ export function defaultPrices(): Prices {
     escape: PRODUCTS.escape.defaultPriceCents,
     coloring: PRODUCTS.coloring.defaultPriceCents,
     pack: PACK.defaultPriceCents,
+    video: VIDEO_PLANS.video.defaultPriceCents,
+    video_premium: VIDEO_PLANS.video_premium.defaultPriceCents,
+    video_hermanos: VIDEO_PLANS.video_hermanos.defaultPriceCents,
   };
 }
 
@@ -27,7 +30,7 @@ export async function setPrices(p: Partial<Prices>) {
   const next = { ...current };
   for (const k of Object.keys(current) as SkuId[]) {
     const v = p[k];
-    if (typeof v === "number" && Number.isInteger(v) && v >= 50 && v <= 50000) next[k] = v;
+    if (typeof v === "number" && Number.isInteger(v) && v >= (isVideoSku(k) ? VIDEO_MIN_PRICE_CENTS[k] : 50) && v <= 50000) next[k] = v;
   }
   await getStore().put("settings", "prices", next);
   return next;

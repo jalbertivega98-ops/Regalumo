@@ -1,12 +1,12 @@
 import { getPrices } from "@/lib/settings";
-import { PACK, PRODUCTS, PRODUCT_IDS } from "@/lib/products/catalog";
+import { PACK, PRODUCTS, PRODUCT_IDS, VIDEO_PLANS } from "@/lib/products/catalog";
 import { PricesForm } from "@/components/admin/AdminForms";
 import { Table } from "@/components/admin/ui";
 import { config } from "@/lib/config";
 
 export default async function Productos() {
   const prices = await getPrices();
-  const labels = { newspaper: PRODUCTS.newspaper.name, escape: PRODUCTS.escape.name, coloring: PRODUCTS.coloring.name, pack: PACK.name };
+  const labels = { newspaper: PRODUCTS.newspaper.name, escape: PRODUCTS.escape.name, coloring: PRODUCTS.coloring.name, pack: PACK.name, video: VIDEO_PLANS.video.name, video_premium: VIDEO_PLANS.video_premium.name, video_hermanos: VIDEO_PLANS.video_hermanos.name };
   return (
     <div className="space-y-6">
       <h1 className="font-display text-3xl font-black">Productos y precios</h1>
@@ -17,9 +17,9 @@ export default async function Productos() {
         rows={PRODUCT_IDS.map((p) => [
           PRODUCTS[p].name,
           PRODUCTS[p].editorPath,
-          p === "coloring" ? "Algoritmo propio (sharp), sin API externa" : "Plantillas deterministas, sin API externa",
-          `${PRODUCTS[p].estimatedCostEur} € / generación`,
-          p === "coloring" ? config.limits.coloringPreviewsPerIpDay : p === "escape" ? config.limits.escapeDemosPerIpDay : `${config.limits.projectsPerIpDay} proyectos`,
+          p === "video" ? "De pago tras la compra: guion (Claude), voz (ElevenLabs) y animación (HeyGen)" : p === "coloring" ? "Algoritmo propio (sharp), sin API externa" : "Plantillas deterministas, sin API externa",
+          p === "video" ? "≈ 2,10 € (básico) a 3,60 € (hermanos) por vídeo · ver Vídeos mágicos" : `${PRODUCTS[p].estimatedCostEur} € / generación`,
+          p === "video" ? "Sin prueba gratis: solo se genera al pagar" : p === "coloring" ? config.limits.coloringPreviewsPerIpDay : p === "escape" ? config.limits.escapeDemosPerIpDay : `${config.limits.projectsPerIpDay} proyectos`,
         ])}
       />
       <div className="card p-5 text-sm">

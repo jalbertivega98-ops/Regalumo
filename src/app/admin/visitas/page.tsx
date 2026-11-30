@@ -212,7 +212,7 @@ export default async function Visitas({ searchParams }: { searchParams: Promise<
             ...PRODUCT_IDS.map((p) => [
               PRODUCTS[p].name,
               t(`f:open:${p}`),
-              p === "escape" ? "—" : t(`f:upload:${p}`),
+              p === "escape" || p === "video" ? "—" : t(`f:upload:${p}`),
               t(`f:preview:${p}`),
               t(`f:checkout:${p}`),
               t(`f:paid:${p}`),

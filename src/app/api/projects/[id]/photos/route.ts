@@ -12,7 +12,7 @@ export const POST = handle(async (req: Request, { params }: Ctx) => {
   const p = await loadOwned((await params).id, tokenFrom(req));
   if (p.status === "paid") throw new HttpError(409, "Este proyecto ya está pagado.");
   const max = p.product === "coloring" ? config.limits.maxPagesColoring : config.limits.maxPhotosNewspaper;
-  if (p.product === "escape") throw new HttpError(400, "Este producto no usa fotos.");
+  if (p.product === "escape" || p.product === "video") throw new HttpError(400, "Este producto no usa fotos.");
   if (p.photos.length >= max + 2) throw new HttpError(400, `Puedes subir un máximo de ${max} fotos.`);
   const form = await req.formData().catch(() => null);
   const file = form?.get("file");

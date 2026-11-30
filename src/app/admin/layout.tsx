@@ -15,6 +15,7 @@ const NAV = [
   ["/admin/visitas", "Visitas y embudo"],
   ["/admin/pedidos", "Pedidos"],
   ["/admin/clientes", "Clientes"],
+  ["/admin/videos", "Vídeos mágicos"],
   ["/admin/productos", "Productos y precios"],
   ["/admin/promociones", "Promociones"],
   ["/admin/pruebas", "Pruebas gratuitas"],

@@ -21,6 +21,7 @@ export function SiteFooter() {
             <li><Link href="/escape-room-para-cumpleanos">Escape room para cumpleaños</Link></li>
             <li><Link href="/escape-room-para-imprimir">Escape room para imprimir</Link></li>
             <li><Link href="/escape-room-de-navidad">Escape room de Navidad</Link></li>
+            <li><Link href="/video-personalizado-papa-noel-reyes-magos">Vídeo de Papá Noel y los Reyes Magos</Link></li>
           </ul>
         </div>
         <div>

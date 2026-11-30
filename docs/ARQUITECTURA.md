@@ -32,6 +32,12 @@
 
 Pagos, pedidos, descargas, panel, analítica, límites y borrado funcionan sin cambios.
 
+## Vídeo mágico
+
+El cuarto producto no es un PDF: se fabrica en segundo plano después del pago (guion con IA → voz →
+animación → montaje → correo) con una cola persistida en la colección `videojobs`. Todo está en
+`src/lib/video/` y se explica en [VIDEO-MAGICO.md](VIDEO-MAGICO.md).
+
 ## Privacidad por diseño
 
 - Fotos en almacenamiento privado; solo se sirven con el token del proyecto o el enlace firmado del pedido. Se eliminan los metadatos EXIF al subirlas.

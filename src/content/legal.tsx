@@ -8,7 +8,7 @@ import { DOWNLOAD_DAYS } from "@/lib/payments/orders";
 const T = "REGALUMO";
 const MAIL = config.contactEmail;
 const WEB = "regalumo.es";
-const UPDATED = "18 de noviembre de 2026";
+const UPDATED = "30 de noviembre de 2026";
 
 function Titular() {
   return (
@@ -55,7 +55,7 @@ export const LEGAL: Record<string, { title: string; description: string; body: R
         <p>Estas condiciones regulan la compra de los productos digitales de REGALUMO. Al comprar, las aceptas. Puedes guardarlas o imprimirlas desde esta página.</p>
         <Titular />
         <h2>1. Productos</h2>
-        <p>REGALUMO vende contenidos digitales personalizados que se entregan como archivos PDF descargables: periódico personalizado, escape room personalizado, libro para colorear personalizado y el pack con los tres. No se envía ningún producto físico. No hace falta crear una cuenta.</p>
+        <p>REGALUMO vende contenidos digitales personalizados que se entregan como archivos PDF descargables: periódico personalizado, escape room personalizado, libro para colorear personalizado y el pack con los tres. También vende el vídeo mágico personalizado de Papá Noel o los Reyes Magos, que se entrega como vídeo MP4 (ver el apartado 8). No se envía ningún producto físico. No hace falta crear una cuenta.</p>
         <h2>2. Precios</h2>
         <p>Los precios se muestran en euros, con todos los impuestos incluidos, antes de pagar. Se aplica el precio vigente en el momento de la compra. Si usas un código promocional válido, el descuento se muestra antes del pago.</p>
         <h2>3. Compra y pago</h2>
@@ -69,7 +69,11 @@ export const LEGAL: Record<string, { title: string; description: string; body: R
         <p>Los archivos son para uso privado y familiar: puedes imprimirlos tantas veces como quieras para ti y para regalar. No está permitido revenderlos ni usarlos con fines comerciales.</p>
         <h2>7. Contenido que aportas</h2>
         <p>Eres responsable de tener derecho a usar las fotos y textos que subes. Los textos que sugiere la herramienta son orientativos y puedes cambiarlos antes de comprar.</p>
-        <h2>8. Reclamaciones, ley y jurisdicción</h2>
+        <h2>8. Vídeo mágico personalizado</h2>
+        <p>El vídeo mágico es un vídeo hecho por encargo con los datos que nos das (nombre, edad, carta, regalo, comportamiento y mensajes). El personaje, su voz y su animación se generan con inteligencia artificial: no es una persona real, y así se indica antes de comprar. Antes de pagar revisas todos los datos. El guion se escribe para cada pedido con un tono siempre positivo: nunca contiene amenazas ni castigos y no promete regalos concretos.</p>
+        <p>Plazo de entrega: normalmente menos de una hora y, como máximo, 24 horas desde el pago. Te avisamos por correo y lo puedes ver y descargar desde el enlace privado del pedido durante 30 días; después se borra. Al ser un contenido digital personalizado que empezamos a fabricar en cuanto pagas, al comprar aceptas su ejecución inmediata y la pérdida del derecho de desistimiento (apartado 5). Si no lo entregamos en el plazo o tiene un defecto técnico, lo repetimos o te devolvemos el importe.</p>
+        <p>Quien hace el pedido declara ser el padre, la madre o el tutor legal del niño o la niña, o contar con su autorización. El vídeo es para uso privado y familiar.</p>
+        <h2>9. Reclamaciones, ley y jurisdicción</h2>
         <p>Puedes reclamar escribiendo a {MAIL}, y te responderemos en el plazo más breve posible (como máximo, un mes). También puedes acudir a las oficinas de consumo o al arbitraje de consumo. Estas condiciones se rigen por la ley española, y son competentes los juzgados de tu domicilio.</p>
         <Updated />
       </>
@@ -98,6 +102,8 @@ export const LEGAL: Record<string, { title: string; description: string; body: R
         </ul>
         <h2>Fotos de otras personas y de menores</h2>
         <p>Si subes fotos en las que aparecen otras personas, necesitas su permiso; si son menores, el de sus padres o tutores. Las fotos solo se usan para crear tu producto: no se publican, no se usan para publicidad y no se usan para entrenar modelos de inteligencia artificial.</p>
+        <h2>Vídeo mágico: datos de niños y niñas</h2>
+        <p>Para hacer el vídeo mágico usamos solo los datos que escribes en el formulario (nombre y cómo se pronuncia, si es niño o niña, edad, cumpleaños si lo indicas, la carta, el regalo, su comportamiento, aficiones, un familiar o mascota y vuestro mensaje). No pedimos fotos del niño ni de la niña. Solo puede pedirlo su padre, madre o tutor legal, o alguien con su autorización, y guardamos la fecha en que lo confirmó. Los datos se usan únicamente para escribir el guion, generar la voz y la animación y entregarte el vídeo; no los usamos para publicidad. El vídeo y los datos se borran a los 30 días de entregarlo (o antes si nos lo pides); de la compra solo queda lo que exige la ley.</p>
         <h2>Cuánto tiempo los guardamos</h2>
         <p>Los proyectos que no se compran, con sus fotos, se borran solos a los {config.retention.unpaidDays} días de su última modificación. Los comprados se guardan {config.retention.paidDays} días, para que puedas descargarlos y para atenderte si hay algún problema con el pedido, y después se borran. Puedes borrar un proyecto y sus fotos cuando quieras desde el propio editor. De las compras solo conservamos los datos que exige la ley (6 años, según el artículo 30 del Código de Comercio, y los plazos de la normativa tributaria).</p>
         <h2>Con quién los compartimos</h2>
@@ -106,6 +112,8 @@ export const LEGAL: Record<string, { title: string; description: string; body: R
           <li>Vercel: alojamiento de la web, con las funciones ejecutándose en la UE (París).</li>
           <li>Supabase: base de datos y almacenamiento privado de las fotos y los archivos, en servidores de la UE (Fráncfort).</li>
           <li>Stripe: pagos (Stripe Payments Europe, Irlanda).</li>
+          <li>Resend: envío de los correos del pedido.</li>
+          <li>Solo para el vídeo mágico: Anthropic (redacción del guion con inteligencia artificial), ElevenLabs (voz del personaje) y HeyGen (animación del personaje). Reciben únicamente el texto necesario para su parte y los tratan por encargo nuestro, según sus condiciones de API para empresas.</li>
         </ul>
         <p>Si algún proveedor accede a datos desde fuera del Espacio Económico Europeo, lo hace con las garantías del RGPD: Marco de Privacidad de Datos UE-EE. UU. o cláusulas contractuales tipo. No vendemos tus datos ni los usamos para publicidad.</p>
         <h2>Tus derechos</h2>

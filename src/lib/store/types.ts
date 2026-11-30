@@ -7,7 +7,8 @@ export type Collection =
   | "outbox"
   | "feedback"
   | "requests"
-  | "customers";
+  | "customers"
+  | "videojobs";
 
 export interface Store {
   get<T>(col: Collection, id: string): Promise<T | null>;
@@ -28,4 +29,10 @@ export interface FileStore {
   get(key: string): Promise<{ data: Buffer; contentType: string } | null>;
   del(key: string): Promise<void>;
   delPrefix(prefix: string): Promise<void>;
+  /**
+   * Enlace temporal de descarga directa (Supabase Storage). Sirve para vídeos grandes, que no
+   * caben en la respuesta de una función de Vercel, y para que el proveedor de vídeo lea el audio.
+   * En local devuelve null y el archivo se sirve desde la propia API.
+   */
+  signedUrl(key: string, seconds: number, downloadName?: string): Promise<string | null>;
 }

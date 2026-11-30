@@ -10,7 +10,7 @@ import { playUrl } from "../escape/play";
 import { coloringSchema } from "../coloring/model";
 import { toLineArt } from "../coloring/lineart";
 import { renderColoringPdf } from "../coloring/pdf";
-import type { ProductId } from "./catalog";
+import type { PdfProductId } from "./catalog";
 
 function slug(s: string) {
   return (
@@ -25,7 +25,7 @@ function slug(s: string) {
 }
 
 /** Genera el archivo final (sin marcas de agua, alta calidad) de un proyecto pagado. */
-export const FINAL: Record<ProductId, (p: Project) => Promise<{ data: Buffer; filename: string }>> = {
+export const FINAL: Record<PdfProductId, (p: Project) => Promise<{ data: Buffer; filename: string }>> = {
   async newspaper(p) {
     const d = newspaperSchema.parse(p.data);
     const mode = PAPER_THEMES[d.template].photo;
@@ -58,9 +58,11 @@ export const FINAL: Record<ProductId, (p: Project) => Promise<{ data: Buffer; fi
 
 /** Devuelve el PDF final, generándolo y guardándolo en privado la primera vez. */
 export async function finalFile(p: Project) {
+  if (p.product === "video") throw new Error("El vídeo mágico no tiene PDF: se sirve desde /api/video/ver");
+  const product = p.product;
   const key = `projects/${p.id}/final-${Date.parse(p.updatedAt) || 0}.pdf`;
   const cached = await getFiles().get(key);
-  const { data, filename } = cached ? { data: cached.data, filename: "" } : await FINAL[p.product](p);
+  const { data, filename } = cached ? { data: cached.data, filename: "" } : await FINAL[product](p);
   if (!cached) await getFiles().put(key, data, "application/pdf");
   return { data, filename: filename || `regalumo-${p.product}.pdf` };
 }
