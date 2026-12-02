@@ -13,6 +13,7 @@ export const DENSITY = [
   { mainMin: 250, strip1: 135, stripN: 105 },
   { mainMin: 210, strip1: 105, stripN: 85 },
   { mainMin: 180, strip1: 80, stripN: 70 },
+  { mainMin: 150, strip1: 70, stripN: 60 },
 ] as const;
 export type Density = (typeof DENSITY)[number];
 

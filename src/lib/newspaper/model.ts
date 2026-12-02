@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { yearFacts, yearTitle } from "./years";
 
 /**
  * Modelo del periódico personalizado. Es puro (sin dependencias de servidor)
@@ -79,6 +80,8 @@ export const newspaperSchema = z.object({
     .array(z.object({ date: z.string().max(20).default(""), label: str(LIMITS.dateLabel) }))
     .max(LIMITS.dates)
     .default([]),
+  /** Año de la sección «Ese año también fue noticia» (hechos reales). Vacío = sin sección. */
+  factYear: z.string().regex(/^(\d{4})?$/).default(""),
 });
 
 export type NewspaperData = z.infer<typeof newspaperSchema>;
@@ -169,6 +172,7 @@ export function demoNewspaper(): NewspaperData {
       { date: "2010", label: "Primer viaje juntas" },
       { date: "2019", label: "Llega Simba a casa" },
     ],
+    factYear: "1986",
   });
 }
 
@@ -202,7 +206,13 @@ export function compose(d: NewspaperData) {
     messages: d.messages.filter((m) => m.text.trim()),
     dates: d.dates.filter((x) => x.label.trim() || x.date.trim()),
     occasion: OCCASIONS[d.occasion],
+    yearBox: yearBox(d),
   };
+}
+
+function yearBox(d: NewspaperData) {
+  const facts = d.factYear ? yearFacts(d.factYear) : null;
+  return facts ? { title: yearTitle(d.factYear, d.occasion), facts } : null;
 }
 export type Composed = ReturnType<typeof compose>;
 

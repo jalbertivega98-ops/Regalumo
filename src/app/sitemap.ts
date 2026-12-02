@@ -7,7 +7,7 @@ import { PRODUCTS } from "@/lib/products/catalog";
  * Fecha de la última revisión del contenido público. Cámbiala al editar textos:
  * Google solo se fía de «lastmod» si no cambia en cada despliegue.
  */
-const CONTENT_UPDATED = new Date("2026-11-25");
+const CONTENT_UPDATED = new Date("2026-12-02");
 
 /**
  * Solo páginas públicas indexables. Nunca proyectos, pedidos, fotos ni el panel.

@@ -15,6 +15,14 @@ import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/seo/meta";
 import { landingJsonLd } from "@/lib/seo/jsonld";
 
+/** Formato del archivo, para el resumen de arriba (lo primero que busca quien compara). */
+const QUICK_FORMAT: Record<string, string> = {
+  newspaper: "PDF A3 para imprimir",
+  escape: "PDF para imprimir en casa",
+  coloring: "PDF A4 para imprimir",
+  video: "Vídeo para el móvil",
+};
+
 export const dynamicParams = false;
 export const revalidate = 300;
 
@@ -51,6 +59,21 @@ export default async function SeoLanding({ params }: { params: Promise<{ slug: s
             <Link href={href} className="btn btn-primary text-lg">{page.cta}</Link>
             {product && <span className="text-sm text-ink-soft">Prueba gratis · completo por {formatEur(prices[product.id])}</span>}
           </div>
+          {product && page.product !== "all" && (
+            <dl className="mt-6 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4" aria-label="En resumen">
+              {[
+                ["Precio", formatEur(prices[product.id])],
+                ["Formato", QUICK_FORMAT[page.product]],
+                ["Entrega", "Al momento, sin envío"],
+                ["Antes de pagar", "Lo ves gratis"],
+              ].map(([k, v]) => (
+                <div key={k} className="rounded-xl border border-line bg-white px-3 py-2">
+                  <dt className="text-[11px] font-semibold uppercase tracking-wide text-ink-soft">{k}</dt>
+                  <dd className="font-bold leading-snug">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
         <div>
           {page.visual === "newspaper" && <NewspaperShowcase compact />}

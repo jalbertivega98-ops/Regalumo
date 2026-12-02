@@ -207,12 +207,13 @@ export const SEO_PAGES: SeoPage[] = [
           "Hasta 3 anécdotas con título.",
           "Hasta 6 mensajes de familia y amistades.",
           "Fechas importantes y una firma manuscrita al pie.",
+          "Tres noticias reales del año que elijas (el de su nacimiento, el de la boda…), de 1940 a 2025.",
         ],
       },
       {
         h2: "Solo cuenta lo que tú escribes",
         paragraphs: [
-          "Los textos sugeridos son neutrales y usan únicamente los datos que introduces. REGALUMO no inventa fechas, logros ni datos biográficos: la historia la pones tú, y nosotros le damos forma de portada.",
+          "Los textos sugeridos son neutrales y usan únicamente los datos que introduces. REGALUMO no inventa fechas, logros ni datos biográficos: la historia la pones tú, y nosotros le damos forma de portada. Lo único que añadimos, si quieres, son tres hechos reales y conocidos del año que elijas.",
         ],
       },
     ],
@@ -221,7 +222,7 @@ export const SEO_PAGES: SeoPage[] = [
       { q: "¿Puedo probarlo sin pagar?", a: "Sí. Puedes crear la portada completa con tus datos y fotos y verla en pantalla. Solo pagas si quieres el PDF sin marca de agua." },
       { q: "¿Mis fotos son públicas?", a: "No. Se guardan de forma privada, solo las ve quien tiene el enlace del proyecto y puedes borrarlas en cualquier momento." },
     ],
-    related: ["periodico-de-boda", "regalo-de-jubilacion-original", "regalo-de-aniversario-original"],
+    related: ["periodico-del-dia-que-naciste", "periodico-de-boda", "regalo-de-jubilacion-original"],
   },
   {
     slug: "periodico-de-cumpleanos",
@@ -261,9 +262,10 @@ export const SEO_PAGES: SeoPage[] = [
       {
         h2: "¿Diario de cumpleaños o periódico del día que nació?",
         paragraphs: [
-          "Mucha gente busca un «diario de cumpleaños» pensando en el periódico real del día en que nació alguien. Eso son reimpresiones de prensa antigua. Lo que creamos en REGALUMO es otra cosa: un periódico nuevo cuya noticia principal es la propia persona, con vuestras fotos y recuerdos.",
-          "Si quieres el toque del día de su nacimiento, pon esa fecha en la sección «Fechas importantes» junto al lugar donde nació, y añade lo que la familia recuerda de aquel día.",
+          "Mucha gente busca un «diario de cumpleaños» pensando en el periódico real del día en que nació alguien. Eso son ejemplares o reimpresiones de prensa antigua, que suelen pasar de 30 € con el envío. Lo que creamos en REGALUMO es otra cosa: un periódico nuevo cuya noticia principal es la propia persona, con vuestras fotos y recuerdos.",
+          "Y para no perder el toque de su nacimiento, la portada puede incluir la sección «El año en que nació» con tres noticias reales de aquel año: si nació en 1986, por ejemplo, la entrada de España en la Comunidad Europea. Si indicas la edad, el año se propone solo.",
         ],
+        links: ["periodico-del-dia-que-naciste"],
       },
       {
         h2: "Titulares de ejemplo según la edad",
@@ -281,10 +283,10 @@ export const SEO_PAGES: SeoPage[] = [
       { q: "¿Sirve para un cumpleaños infantil?", a: "Sí. Funciona igual de bien para un primer cumpleaños, con fotos del bebé y mensajes de la familia." },
       { q: "¿Cuánto cuesta?", a: "6,99 € por el PDF sin marca de agua. La portada y la vista previa son gratis." },
       { q: "¿Puedo hacer cambios después de pagar?", a: "El PDF pagado corresponde a la versión que compraste. Revisa bien la vista previa antes del pago." },
-      { q: "¿Incluye las noticias reales del día en que nació?", a: "No. Es un periódico personalizado nuevo, no una copia de la prensa de aquel día. Puedes añadir su fecha de nacimiento y los recuerdos de la familia en la sección de fechas importantes." },
+      { q: "¿Incluye noticias reales de cuando nació?", a: "Sí, del año: puedes añadir la sección «El año en que nació» con tres hechos reales y conocidos de ese año (hay datos de 1940 a 2025). No es una copia de la prensa de aquel día, sino un periódico nuevo dedicado a la persona." },
       { q: "¿En qué tamaño se imprime?", a: "El PDF está pensado para A3, el tamaño ideal para enmarcar. También se puede imprimir en A4 para repartir copias." },
     ],
-    related: ["periodico-personalizado", "escape-room-para-cumpleanos", "regalos-personalizados"],
+    related: ["periodico-del-dia-que-naciste", "periodico-personalizado", "escape-room-para-cumpleanos"],
   },
   {
     slug: "regalos-personalizados",
@@ -723,6 +725,7 @@ export const SEO_PAGES: SeoPage[] = [
           "La anécdota de cómo se conocieron, contada por quien estaba delante.",
           "Hasta 6 mensajes cortos de familia y amistades.",
           "La fecha de la boda y las fechas que marcaron su historia.",
+          "Si es un aniversario, tres noticias reales del año en que se casaron.",
         ],
       },
       {
@@ -738,6 +741,110 @@ export const SEO_PAGES: SeoPage[] = [
       { q: "¿Qué plantilla queda mejor para una boda?", a: "La clásica da un aire de diario de toda la vida y la vintage, en sepia, queda muy elegante enmarcada. Puedes cambiar de una a otra sin perder lo escrito." },
     ],
     related: ["regalo-de-aniversario-original", "periodico-personalizado", "regalo-personalizado-con-foto"],
+  },
+  {
+    slug: "periodico-del-dia-que-naciste",
+    label: "Periódico del día que naciste",
+    title: "Periódico del día que naciste con noticias de su año",
+    description:
+      "Periódico personalizado del día en que nació: su foto en portada, recuerdos de la familia y tres noticias reales de su año. PDF A3 por 6,99 €. Pruébalo gratis.",
+    eyebrow: "Periódico de su nacimiento",
+    h1: "Periódico del día que naciste: su historia y las noticias de aquel año",
+    intro:
+      "Su nombre en la cabecera, su foto en portada, lo que la familia recuerda de aquel día y tres noticias reales del año en que nació. Lo creas en el móvil en diez minutos y descargas un PDF A3 listo para imprimir y enmarcar, sin esperar envíos.",
+    product: "newspaper",
+    visual: "newspaper",
+    cta: "Crear su periódico gratis",
+    sections: [
+      {
+        h2: "Qué lleva la portada",
+        paragraphs: ["Todo se edita y se ve al momento en pantalla:"],
+        bullets: [
+          "La cabecera con su nombre («El Diario de Carmen») y la fecha que elijas.",
+          "Un gran titular, por ejemplo «Carmen cumple 60 años», y la noticia principal.",
+          "Hasta 4 fotos: de bebé, de joven y de ahora.",
+          "Anécdotas y mensajes de la familia, firmados por cada uno.",
+          "La sección «El año en que nació», con tres hechos reales de ese año.",
+        ],
+      },
+      {
+        h2: "Las noticias de su año, ¿de dónde salen?",
+        paragraphs: [
+          "Para cada año desde 1940 hasta 2025 hemos seleccionado tres hechos reales y muy conocidos, de España y del mundo: deporte, cultura, ciencia y grandes momentos. Por ejemplo, 1969 trae a Neil Armstrong pisando la Luna; 1982, el Mundial de España con Naranjito; 1992, los Juegos de Barcelona y la Expo de Sevilla.",
+          "Si pones la edad, el año se propone solo. Puedes cambiarlo o quitar la sección si prefieres «El tiempo» de broma que trae la plantilla.",
+        ],
+      },
+      {
+        h2: "¿Y si quiero el periódico real de aquel día?",
+        paragraphs: [
+          "Existen tiendas que venden ejemplares antiguos o reimpresiones de la prensa del día exacto. Son bonitos, pero suelen pasar de 30 € con el envío, tardan varios días y la persona no aparece en ninguna página. Aquí la noticia principal es ella, con sus fotos y lo que la familia quiere contarle, por 6,99 € y al momento.",
+        ],
+      },
+      {
+        h2: "Ideas para cada edad",
+        paragraphs: ["Tres formas de enfocarlo que gustan mucho:"],
+        bullets: [
+          "18 años: fotos del primer día de cole y de ahora, y mensajes de los amigos.",
+          "40 o 50 años: anécdotas de juventud y el año en que nació como gran sorpresa.",
+          "70, 80 o 90 años: la historia familiar contada por hijos y nietos, en plantilla vintage.",
+        ],
+        links: ["periodico-de-cumpleanos", "regalo-para-abuelos-personalizado"],
+      },
+    ],
+    faq: [
+      { q: "¿Son las noticias exactas del día en que nació?", a: "Son tres hechos reales del año en que nació, no del día exacto. Así siempre hay noticias conocidas y bonitas que contar, sea cual sea la fecha." },
+      { q: "¿De qué años hay noticias?", a: "De 1940 a 2025. Si eliges otro año, la portada muestra en ese hueco «El tiempo» de broma." },
+      { q: "¿Cuánto cuesta y cuándo lo tengo?", a: "6,99 € por el PDF A3 sin marca de agua. Se descarga justo después del pago y crear la portada es gratis." },
+      { q: "¿Puedo imprimirlo en una copistería?", a: "Sí. El PDF es A3 vertical (29,7 × 42 cm) y vectorial, ideal para imprimir en papel grueso y enmarcar." },
+    ],
+    related: ["periodico-de-cumpleanos", "regalo-para-abuelos-personalizado", "periodico-personalizado"],
+  },
+  {
+    slug: "periodico-de-nacimiento",
+    label: "Periódico de nacimiento",
+    title: "Periódico de nacimiento o bautizo personalizado",
+    description:
+      "Anuncia la llegada del bebé con su propio periódico: su primera foto, el peso, la hora y mensajes de la familia. Para enviar o enmarcar. Pruébalo gratis.",
+    eyebrow: "Nacimiento y bautizo",
+    h1: "Periódico de nacimiento: el bebé es la noticia del año",
+    intro:
+      "«¡Ya está aquí, Martina!» Un periódico con la primera foto del bebé, la hora y el lugar en que nació, los mensajes de abuelos y tíos. Sirve para anunciar el nacimiento por WhatsApp, para el bautizo o para enmarcar en su habitación.",
+    product: "newspaper",
+    visual: "newspaper",
+    cta: "Crear el periódico del bebé",
+    sections: [
+      {
+        h2: "Qué contar en la portada",
+        paragraphs: ["Ideas que la familia agradece:"],
+        bullets: [
+          "La fecha, la hora y el lugar del nacimiento, en «Fechas para recordar».",
+          "El peso y lo que midió, como si fuera el parte oficial.",
+          "La primera foto y otra con los hermanos o los abuelos.",
+          "Mensajes cortos de la familia: «Bienvenida, campeona», firmado por los abuelos.",
+        ],
+      },
+      {
+        h2: "Tres momentos para usarlo",
+        paragraphs: ["El mismo PDF sirve para varias cosas:"],
+        bullets: [
+          "Anunciar el nacimiento: envía la portada por mensaje a familia y amigos.",
+          "El bautizo o la fiesta de bienvenida: imprímelo en A4 y déjalo en cada mesa.",
+          "Un recuerdo para su habitación: imprímelo en A3 y enmárcalo.",
+        ],
+      },
+      {
+        h2: "Hecho por la familia",
+        paragraphs: [
+          "Los textos se proponen solos a partir del nombre, y puedes cambiarlos todos. Nada se inventa: solo aparece lo que tú escribes. Dentro de veinte años lo leerá con otros ojos.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "¿Lo puedo enviar por WhatsApp?", a: "Sí. El PDF se ve bien en el móvil y se puede reenviar. También puedes imprimirlo en A3 o A4." },
+      { q: "¿Cuánto cuesta?", a: "6,99 € por el PDF sin marca de agua. Crear y ver la portada es gratis." },
+      { q: "¿Sirve para un bautizo o una comunión?", a: "Sí. Elige la ocasión «Nacimiento» u «Otra celebración» y cambia el titular, por ejemplo «Lucas celebra su bautizo»." },
+    ],
+    related: ["periodico-del-dia-que-naciste", "regalo-personalizado-con-foto", "periodico-personalizado"],
   },
   {
     slug: "regalo-de-jubilacion-original",
