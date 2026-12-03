@@ -6,7 +6,7 @@ import { config } from "@/lib/config";
 
 export default async function Productos() {
   const prices = await getPrices();
-  const labels = { newspaper: PRODUCTS.newspaper.name, escape: PRODUCTS.escape.name, coloring: PRODUCTS.coloring.name, pack: PACK.name, video: VIDEO_PLANS.video.name, video_premium: VIDEO_PLANS.video_premium.name, video_hermanos: VIDEO_PLANS.video_hermanos.name };
+  const labels = { newspaper: PRODUCTS.newspaper.name, escape: PRODUCTS.escape.name, coloring: PRODUCTS.coloring.name, letter: PRODUCTS.letter.name, pack: PACK.name, video: VIDEO_PLANS.video.name, video_premium: VIDEO_PLANS.video_premium.name, video_hermanos: VIDEO_PLANS.video_hermanos.name };
   return (
     <div className="space-y-6">
       <h1 className="font-display text-3xl font-black">Productos y precios</h1>

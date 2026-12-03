@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-const ICON: Record<ProductId, string> = { newspaper: "📰", escape: "🗝️", coloring: "🖍️", video: "✨" };
+const ICON: Record<ProductId, string> = { newspaper: "📰", escape: "🗝️", coloring: "🖍️", letter: "👑", video: "✨" };
 
 /** 404 en español con el menú y caminos claros hacia los regalos (en vez de la página en inglés de Next). */
 export default function NotFound() {

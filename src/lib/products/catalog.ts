@@ -5,7 +5,7 @@
  * 3. Regístralo en src/lib/products/generators.ts.
  * El checkout, los pedidos, las descargas y el panel lo recogen solos.
  */
-export type ProductId = "newspaper" | "escape" | "coloring" | "video";
+export type ProductId = "newspaper" | "escape" | "coloring" | "letter" | "video";
 /** Productos en PDF que entran en el pack de 3 regalos (el vídeo mágico va aparte). */
 export type PdfProductId = Exclude<ProductId, "video">;
 /** Modalidades del vídeo mágico: «video» es la básica (un personaje y un niño). */
@@ -88,6 +88,26 @@ export const PRODUCTS: Record<ProductId, Product> = {
     estimatedCostEur: 0.01,
     accent: "#18B48E",
   },
+  letter: {
+    id: "letter",
+    name: "Carta de los Reyes Magos o Papá Noel",
+    short: "Una carta mágica con su nombre, lo bien que lo ha hecho este año y su diploma real.",
+    defaultPriceCents: 499,
+    editorPath: "/crear/carta-reyes-magos",
+    landingPath: "/carta-de-los-reyes-magos-personalizada",
+    free: [
+      "La carta completa en pantalla con sus datos",
+      "Reyes Magos, un solo Rey o Papá Noel",
+      "Cambia textos y versiones las veces que quieras",
+    ],
+    paid: [
+      "Carta en PDF A4 lista para imprimir, sin marca de agua",
+      "Diploma real (o nombramiento) para cada peque",
+      "Etiqueta del sobre y sellos de lacre para recortar",
+    ],
+    estimatedCostEur: 0.001,
+    accent: "#9C7426",
+  },
   video: {
     id: "video",
     name: "Vídeo mágico de Papá Noel o los Reyes",
@@ -135,8 +155,9 @@ export const PACK = {
 };
 
 export const PRODUCT_IDS = Object.keys(PRODUCTS) as ProductId[];
-/** Los tres productos del pack (el pack no incluye el vídeo mágico). */
+/** Los tres productos del pack (el pack no incluye ni la carta ni el vídeo mágico). */
 export const PACK_PRODUCTS: PdfProductId[] = ["newspaper", "escape", "coloring"];
+export const inPack = (p: ProductId) => (PACK_PRODUCTS as ProductId[]).includes(p);
 export const ALL_SKUS: SkuId[] = [...PRODUCT_IDS, "pack", "video_premium", "video_hermanos"];
 export const isSkuId = (v: unknown): v is SkuId => typeof v === "string" && (ALL_SKUS as string[]).includes(v);
 

@@ -65,6 +65,17 @@ const HERO_PRODUCTS = [
   },
 ] as const;
 
+/** En Navidad y hasta Reyes, la carta de los Reyes Magos o Papá Noel abre la lista. */
+const LETTER_TILE = {
+  id: "letter",
+  label: "Carta de los Reyes",
+  line: "Los Reyes o Papá Noel le escriben por su nombre.",
+  img: "/samples/home-carta.webp",
+  alt: "Ejemplo de carta de los Reyes Magos personalizada: «Querida Lucía»",
+  bg: "bg-[#F5E8C8]",
+  fit: "object-cover object-top",
+} as const;
+
 const OCCASIONS = ["Cumpleaños", "Bodas", "Jubilaciones", "Aniversarios", "Día de la Madre", "Día del Padre", "Navidad", "Fiestas infantiles", "Despedidas", "Mascotas"];
 
 const TRUST = [
@@ -125,8 +136,8 @@ export default async function Home() {
             </p>
           </div>
 
-          <ul className="mt-5 grid gap-3 sm:mt-8 md:grid-cols-3 md:gap-5">
-            {HERO_PRODUCTS.map((p, i) => (
+          <ul className={`mt-5 grid gap-3 sm:mt-8 md:gap-5 ${christmas ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
+            {(christmas ? [LETTER_TILE, ...HERO_PRODUCTS] : HERO_PRODUCTS).map((p, i) => (
               <li key={p.id} className="animate-rise" style={{ animationDelay: `${120 + i * 90}ms` }}>
                 <Link
                   href={PRODUCTS[p.id].editorPath}
@@ -138,7 +149,7 @@ export default async function Home() {
                       alt={p.id === "escape" && !christmas ? "Portada de un escape room de piratas para imprimir" : p.alt}
                       fill
                       priority={i === 0}
-                      sizes="(min-width: 768px) 33vw, 112px"
+                      sizes={christmas ? "(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 112px" : "(min-width: 768px) 33vw, 112px"}
                       className={`${p.fit} transition-transform duration-500 group-hover:scale-105`}
                     />
                   </span>

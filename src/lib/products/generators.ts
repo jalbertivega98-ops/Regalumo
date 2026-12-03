@@ -10,6 +10,9 @@ import { playUrl } from "../escape/play";
 import { coloringSchema } from "../coloring/model";
 import { toLineArt } from "../coloring/lineart";
 import { renderColoringPdf } from "../coloring/pdf";
+import { letterSchema } from "../letter/model";
+import { composeLetter } from "../letter/compose";
+import { renderLetterPdf } from "../letter/pdf";
 import type { PdfProductId } from "./catalog";
 
 function slug(s: string) {
@@ -53,6 +56,12 @@ export const FINAL: Record<PdfProductId, (p: Project) => Promise<{ data: Buffer;
     const cover = first ? await toLineArt(first, "infantil", 1600) : undefined;
     const data = await renderColoringPdf({ title: d.title, dedication: d.dedication, pages, cover });
     return { data, filename: `libro-colorear-${slug(d.title)}.pdf` };
+  },
+  async letter(p) {
+    const d = letterSchema.parse(p.data);
+    // La fecha de la carta sale del día en que se creó el proyecto: igual que en la vista previa.
+    const c = composeLetter(d, new Date(p.createdAt));
+    return { data: await renderLetterPdf(c, d.paper), filename: `${slug(c.fileTitle)}.pdf` };
   },
 };
 

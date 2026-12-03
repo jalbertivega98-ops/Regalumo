@@ -20,6 +20,10 @@ const SEO = [
   "/regalo-amigo-invisible-original",
   "/escape-room-de-navidad",
   "/regalo-para-abuelos-personalizado",
+  "/carta-de-los-reyes-magos-personalizada",
+  "/carta-de-papa-noel-personalizada",
+  "/carta-de-los-reyes-magos-para-decir-la-verdad",
+  "/diploma-de-los-reyes-magos",
 ];
 
 test("la portada muestra eslogan, productos y precios", async ({ page }) => {

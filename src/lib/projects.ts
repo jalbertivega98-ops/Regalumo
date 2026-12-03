@@ -65,5 +65,5 @@ export async function deleteProject(id: string) {
 
 /** Vista pública del proyecto para el editor (sin hash del token). */
 export function publicProject(p: Project) {
-  return { id: p.id, product: p.product, data: p.data, status: p.status, orderId: p.orderId, photos: p.photos };
+  return { id: p.id, product: p.product, data: p.data, status: p.status, orderId: p.orderId, photos: p.photos, createdAt: p.createdAt };
 }

@@ -132,3 +132,42 @@ test("escape room: panel para jugar desde el móvil tras la compra", async ({ pa
   await expect(page.getByText("¡Lo habéis conseguido!")).toBeVisible();
   await expect(page.getByText(g.ending)).toBeVisible();
 });
+
+test("carta de los Reyes: datos, hermanos, vista previa, pago simulado y PDF con carta, diplomas y sobre", async ({ page }) => {
+  await page.goto("/crear/carta-reyes-magos");
+  await page.getByRole("button", { name: /Los tres Reyes Magos/ }).click();
+  await page.fill("#kid-0", "Lucía");
+  await page.fill("#age-0", "6");
+  await page.getByText("Ver mi carta gratis").click();
+  await page.waitForURL(/\?p=/);
+  // La carta se escribe sola con su nombre y en femenino.
+  await expect(page.getByRole("img", { name: /Querida Lucía:/ })).toBeVisible();
+  await expect(page.getByRole("img", { name: /¡Seis años ya!/ })).toBeVisible();
+  // Un hermano: saludo en plural y un diploma más.
+  await page.getByText("+ Añadir hermano o hermana").click();
+  await page.fill("#kid-1", "Iván");
+  await expect(page.getByRole("img", { name: /Queridos Lucía e Iván:/ })).toBeVisible();
+  // Papá Noel cambia el remitente y la fecha.
+  await page.getByRole("button", { name: /Papá Noel/ }).first().click();
+  await expect(page.getByRole("img", { name: /Papá Noel\. P\. D\./ })).toBeVisible();
+  // La carta no entra en el pack de 3.
+  await expect(page.getByText("Pack 3 regalos")).toHaveCount(0);
+  const { bytes, name } = await payAndDownload(page);
+  expect(name).toMatch(/^carta-papa-noel-lucia\.pdf$/);
+  // carta + 2 certificados + página del sobre
+  expect((bytes.toString("latin1").match(/\/Type \/Page\b/g) || []).length).toBe(4);
+});
+
+test("carta del secreto: se abre ya elegida desde la guía y cuenta quién ayudaba", async ({ page }) => {
+  await page.goto("/crear/carta-reyes-magos?tipo=verdad");
+  await expect(page.getByRole("button", { name: /Carta para contarle el secreto/ })).toHaveAttribute("aria-pressed", "true", { timeout: 30_000 });
+  await page.fill("#kid-0", "Hugo");
+  await page.getByRole("button", { name: "Niño" }).click();
+  await page.getByText("Ver mi carta gratis").click();
+  await page.waitForURL(/\?p=/);
+  await expect(page.getByRole("img", { name: /Querido Hugo:/ })).toBeVisible();
+  await expect(page.getByRole("img", { name: /han sido siempre papá y mamá/ })).toBeVisible();
+  await page.fill("#f-siblings", "Pablo");
+  await expect(page.getByRole("img", { name: /para que Pablo y todos los niños/ })).toBeVisible();
+  await expect(page.getByRole("img", { name: /nombramiento Paje Real de Oriente para Hugo/i })).toBeVisible();
+});

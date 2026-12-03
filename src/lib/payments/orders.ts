@@ -2,7 +2,7 @@ import Stripe from "stripe";
 import { config } from "../config";
 import { getStore } from "../store";
 import { HttpError, saveProject, type Project } from "../projects";
-import { PACK_PRODUCTS, PRODUCTS, VIDEO_MIN_PRICE_CENTS, formatEur, isVideoSku, skuName, type ProductId, type SkuId } from "../products/catalog";
+import { PACK_PRODUCTS, PRODUCTS, inPack, VIDEO_MIN_PRICE_CENTS, formatEur, isVideoSku, skuName, type ProductId, type SkuId } from "../products/catalog";
 import { getPrices, findPromo, type Promo } from "../settings";
 import { randomId, sign, verify } from "../security/tokens";
 import { bump, track } from "../analytics";
@@ -90,6 +90,7 @@ export async function startCheckout(opts: { project: Project; sku: SkuId; promoC
   if (!opts.consent) throw new HttpError(400, "Debes aceptar el suministro inmediato del contenido digital para continuar.");
   if (project.status === "paid") throw new HttpError(409, "Este proyecto ya está pagado.");
   if (project.product === "video" ? !isVideoSku(sku) : sku !== "pack" && sku !== project.product) throw new HttpError(400, "Producto no válido para este proyecto.");
+  if (sku === "pack" && !inPack(project.product)) throw new HttpError(400, "Este regalo no forma parte del pack de 3.");
   const mode = paymentsMode();
   if (mode === "off") throw new HttpError(503, "Los pagos todavía no están configurados. Vuelve pronto.");
 
