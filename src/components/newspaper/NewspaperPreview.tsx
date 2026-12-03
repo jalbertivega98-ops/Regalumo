@@ -228,9 +228,22 @@ export function NewspaperPreview({
                 ))}
               </div>
             )}
-            <div style={sectionTitle}>El tiempo</div>
-            <div style={{ fontSize: 10.5, lineHeight: 1.35 }}>{WEATHER}</div>
-            <div style={{ fontSize: 8, color: t.muted, marginTop: 3 }}>(Previsión no oficial)</div>
+            {c.yearBox ? (
+              <>
+                <div style={{ ...sectionTitle, fontSize: 11, letterSpacing: 1, marginBottom: 4 }}>{c.yearBox.title}</div>
+                {c.yearBox.facts.map((f, i) => (
+                  <div key={i} style={{ fontSize: 10, lineHeight: 1.25, paddingTop: i ? 3 : 0, marginTop: i ? 3 : 0, borderTop: i ? `0.5px solid ${t.rule}` : "none" }}>
+                    {f}
+                  </div>
+                ))}
+              </>
+            ) : (
+              <>
+                <div style={sectionTitle}>El tiempo</div>
+                <div style={{ fontSize: 10.5, lineHeight: 1.35 }}>{WEATHER}</div>
+                <div style={{ fontSize: 8, color: t.muted, marginTop: 3 }}>(Previsión no oficial)</div>
+              </>
+            )}
           </div>
         </div>
         <div style={{ borderTop: `1px solid ${t.rule}`, paddingTop: 6, display: "flex", justifyContent: "space-between", marginTop: "auto" }}>

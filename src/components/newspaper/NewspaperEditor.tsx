@@ -8,6 +8,7 @@ import { DeleteProject } from "@/components/DeleteProject";
 import { api, getOrderKey, getToken, saveToken } from "@/lib/client";
 import { LIMITS, OCCASIONS, TEMPLATES, newspaperSchema, suggestions, type NewspaperData, type OccasionId, type TemplateId } from "@/lib/newspaper/model";
 import { trackStep } from "@/lib/track-client";
+import { FIRST_FACT_YEAR, LAST_FACT_YEAR, suggestedFactYear, yearFacts } from "@/lib/newspaper/years";
 
 type ProjectDto = { id: string; data: NewspaperData; status: "draft" | "paid"; orderId?: string; photos: string[] };
 
@@ -25,6 +26,55 @@ function Section({ n, title, children, open = false }: { n: number; title: strin
       </summary>
       <div className="space-y-4 px-4 pb-5 sm:px-5">{children}</div>
     </details>
+  );
+}
+
+/** Sección opcional con hechos reales del año que se elige (el de nacimiento, el de la boda…). */
+function YearFacts({ data, paid, update }: { data: NewspaperData; paid: boolean; update: (p: Partial<NewspaperData>) => void }) {
+  // El componente se monta con key={data.factYear}: al elegir o quitar un año, el borrador se reinicia solo.
+  const [draft, setDraft] = useState(data.factYear);
+  const facts = data.factYear ? yearFacts(data.factYear) : null;
+  const suggested = suggestedFactYear(data);
+  const outOfRange = draft.length === 4 && !yearFacts(draft);
+  return (
+    <>
+      <p className="hint !text-base">
+        Añade a la portada tres noticias reales del año que elijas: el año en que nació, el de la boda o el que queráis recordar. Hay datos de {FIRST_FACT_YEAR} a {LAST_FACT_YEAR}.
+      </p>
+      <div className="flex flex-wrap items-end gap-2">
+        <div>
+          <label className="label" htmlFor="f-year">Año</label>
+          <input
+            id="f-year"
+            inputMode="numeric"
+            maxLength={4}
+            className="field max-w-28"
+            disabled={paid}
+            value={draft}
+            placeholder="1986"
+            onChange={(e) => {
+              const v = e.target.value.replace(/\D/g, "").slice(0, 4);
+              setDraft(v);
+              if (v === "" || yearFacts(v)) update({ factYear: v });
+            }}
+          />
+        </div>
+        {!paid && suggested && suggested !== data.factYear && (
+          <button type="button" className="btn btn-ghost !py-2 text-sm" onClick={() => update({ factYear: suggested })}>Usar {suggested}</button>
+        )}
+        {!paid && data.factYear && (
+          <button type="button" className="btn btn-ghost !py-2 text-sm" onClick={() => update({ factYear: "" })}>Quitar sección</button>
+        )}
+      </div>
+      {outOfRange && <p role="alert" className="text-sm font-semibold text-coral-dark">De momento tenemos noticias de {FIRST_FACT_YEAR} a {LAST_FACT_YEAR}.</p>}
+      {facts ? (
+        <ul className="space-y-1 text-sm">
+          {facts.map((f) => <li key={f}>✦ {f}</li>)}
+        </ul>
+      ) : (
+        <p className="hint">Sin año elegido, en ese hueco aparece «El tiempo» de broma.</p>
+      )}
+    </>
   );
 }
 
@@ -107,10 +157,12 @@ export function NewspaperEditor() {
     setError("");
     const s = suggestions({ occasion: start.occasion, honoree: start.honoree, age: start.age });
     const first = start.honoree.trim().split(/\s+/)[0];
+    const editionDate = new Date().toISOString().slice(0, 10);
     const initial = newspaperSchema.parse({
       ...start,
       paperName: first ? `El Diario de ${first}` : "",
-      editionDate: new Date().toISOString().slice(0, 10),
+      editionDate,
+      factYear: suggestedFactYear({ ...start, editionDate }),
       headline: s.headline,
       subheadline: s.sub,
       lead: s.lead,
@@ -296,7 +348,7 @@ export function NewspaperEditor() {
           </div>
 
           <button type="button" aria-expanded={more} onClick={() => setMore((m) => !m)} className="flex w-full items-center justify-between rounded-2xl border-2 border-line bg-white px-4 py-3 text-left font-bold transition hover:border-ink">
-            <span>{more ? "Ocultar opciones" : "➕ Añadir más (anécdotas, mensajes, fechas, más fotos…)"}</span>
+            <span>{more ? "Ocultar opciones" : "➕ Añadir más (anécdotas, mensajes, noticias de su año, más fotos…)"}</span>
             <span aria-hidden className={`transition ${more ? "rotate-180" : ""}`}>▾</span>
           </button>
 
@@ -411,6 +463,10 @@ export function NewspaperEditor() {
               <button type="button" className="btn btn-ghost !py-2 text-sm" onClick={() => update({ dates: [...data.dates, { date: "", label: "" }] })}>+ Añadir fecha</button>
             )}
             {field("signoff", "Firma al pie (opcional)", LIMITS.signoff, { placeholder: "Con cariño, tu familia" })}
+          </Section>
+
+          <Section n={8} title="Ese año también fue noticia">
+            <YearFacts key={data.factYear} data={data} paid={paid} update={update} />
           </Section>
             </>
           )}

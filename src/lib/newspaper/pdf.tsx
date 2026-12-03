@@ -176,9 +176,22 @@ function NewspaperDoc({ d, photos, watermark, density, fill }: { d: NewspaperDat
                 ))}
               </View>
             )}
-            <Text style={sectionTitle}>El tiempo</Text>
-            <Text style={{ fontSize: 10.5, lineHeight: 1.35 }}>{WEATHER}</Text>
-            <Text style={{ fontSize: 8, color: t.muted, marginTop: 3 }}>(Previsión no oficial)</Text>
+            {c.yearBox ? (
+              <>
+                <Text style={{ ...sectionTitle, fontSize: 11, letterSpacing: 1, marginBottom: 4 }}>{c.yearBox.title}</Text>
+                {c.yearBox.facts.map((f, i) => (
+                  <Text key={i} style={{ fontSize: 10, lineHeight: 1.25, paddingTop: i ? 3 : 0, marginTop: i ? 3 : 0, borderTopWidth: i ? 0.5 : 0, borderTopColor: t.rule }}>
+                    {f}
+                  </Text>
+                ))}
+              </>
+            ) : (
+              <>
+                <Text style={sectionTitle}>El tiempo</Text>
+                <Text style={{ fontSize: 10.5, lineHeight: 1.35 }}>{WEATHER}</Text>
+                <Text style={{ fontSize: 8, color: t.muted, marginTop: 3 }}>(Previsión no oficial)</Text>
+              </>
+            )}
           </View>
         </View>
 
