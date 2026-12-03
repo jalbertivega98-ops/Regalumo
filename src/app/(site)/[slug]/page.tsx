@@ -20,7 +20,6 @@ const QUICK_FORMAT: Record<string, string> = {
   newspaper: "PDF A3 para imprimir",
   escape: "PDF para imprimir en casa",
   coloring: "PDF A4 para imprimir",
-  video: "Vídeo para el móvil",
 };
 
 export const dynamicParams = false;

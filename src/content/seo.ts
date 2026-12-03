@@ -651,7 +651,7 @@ export const SEO_PAGES: SeoPage[] = [
   {
     slug: "regalo-de-aniversario-original",
     label: "Regalo de aniversario original",
-    title: "Regalo de aniversario original: vuestro periódico",
+    title: "Periódico de aniversario: regalo original de pareja",
     description:
       "Un regalo de aniversario original: la portada de un periódico con vuestra historia, fotos y mensajes. Edítalo gratis y descarga el PDF A3 para enmarcar.",
     eyebrow: "Regalo de aniversario",
@@ -680,6 +680,24 @@ export const SEO_PAGES: SeoPage[] = [
         ],
       },
       {
+        h2: "Titulares para bodas de plata, oro y diamante",
+        paragraphs: ["Si pones los años en «Años o número», la portada muestra «Edición especial nº 25». Y para el titular, algunas ideas:"],
+        bullets: [
+          "Bodas de plata (25 años): «Un cuarto de siglo de risas, viajes y paciencia».",
+          "Bodas de perlas (30 años): «Treinta años después, siguen eligiéndose».",
+          "Bodas de rubí (40 años): «Cuarenta años de la mejor noticia de la familia».",
+          "Bodas de oro (50 años): «Medio siglo juntos y la historia continúa».",
+          "Bodas de diamante (60 años): «Sesenta años de amor en portada».",
+        ],
+      },
+      {
+        h2: "Las noticias del año en que os casasteis",
+        paragraphs: [
+          "La portada puede incluir la sección «El año en que empezó todo», con tres noticias reales de ese año. Si os casasteis en 1975, por ejemplo, aparece la fundación de Microsoft o el estreno de «Tiburón»; si fue en 1992, los Juegos de Barcelona y la Expo de Sevilla. Si indicas los años que cumplís, el año se propone solo.",
+        ],
+        links: ["periodico-del-dia-que-naciste", "periodico-de-boda"],
+      },
+      {
         h2: "Elige el estilo",
         paragraphs: [
           "La plantilla vintage, en tono sepia, queda muy bien para aniversarios largos. La clásica recuerda a un diario de toda la vida y la moderna tiene un toque de color. Puedes cambiar de plantilla sin perder lo escrito.",
@@ -689,9 +707,10 @@ export const SEO_PAGES: SeoPage[] = [
     faq: [
       { q: "¿Qué tamaño tiene?", a: "A3 vertical (29,7 × 42 cm), pensado para enmarcar. También se puede imprimir en A4." },
       { q: "¿Cuánto cuesta?", a: "6,99 € por el PDF sin marca de agua. Crear y ver la portada es gratis." },
-      { q: "¿Se inventa algún dato?", a: "No. La portada solo muestra lo que tú escribes; los textos sugeridos son neutrales y puedes cambiarlos todos." },
+      { q: "¿Se inventa algún dato?", a: "No. La portada solo muestra lo que tú escribes; los textos sugeridos son neutrales y puedes cambiarlos todos. Lo único que se añade, si quieres, son tres noticias reales del año de vuestra boda." },
+      { q: "¿Llega a tiempo si el aniversario es mañana?", a: "Sí. No hay envío: el PDF se descarga justo después del pago y se puede imprimir en cualquier copistería el mismo día." },
     ],
-    related: ["periodico-personalizado", "periodico-de-cumpleanos", "regalo-personalizado-con-foto"],
+    related: ["periodico-de-boda", "periodico-personalizado", "regalo-personalizado-con-foto"],
   },
   {
     slug: "periodico-de-boda",
@@ -1016,6 +1035,22 @@ export const SEO_PAGES: SeoPage[] = [
         h2: "Para todas las edades de la familia",
         paragraphs: [
           "Al elegir la edad cambia el tipo de reto: contar figuras y laberintos para 5 a 7 años, cifrados sencillos para 8 a 11, y lógica y series numéricas para jóvenes y adultos. Si juegan pequeños y mayores juntos, elige la edad del más pequeño y que los adultos ayuden con las pistas.",
+        ],
+      },
+      {
+        h2: "¿Qué versión elijo?",
+        paragraphs: ["Depende de quién juegue. Estas son las combinaciones que mejor funcionan:"],
+        bullets: [
+          "Peques de 5 a 7 años: dificultad fácil y 30 o 45 minutos. Puzle recortable, búsqueda por casa, figuras, laberintos y adivinanzas.",
+          "Niños de 8 a 11 años: dificultad media y 45 o 60 minutos. Disco descifrador, rejilla secreta, símbolos y candados.",
+          "Adolescentes de 12 a 15 o adultos: dificultad difícil y 60 o 90 minutos. Lógica, código César y series numéricas.",
+          "Toda la familia junta: elige la edad del más pequeño y deja que los mayores den las pistas.",
+        ],
+      },
+      {
+        h2: "Ideas para el premio final",
+        paragraphs: [
+          "Al abrir el «baúl» tiene que haber algo: el último regalo de Reyes, un sobre con una entrada al cine, chocolatinas para todo el equipo o el diploma de expertos en misterios navideños que trae el PDF. Lo importante es que lo descubran juntos.",
         ],
       },
       {
