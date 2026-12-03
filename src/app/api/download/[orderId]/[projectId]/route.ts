@@ -17,7 +17,7 @@ export const GET = handle(async (req: Request, { params }: Ctx) => {
   if (downloadExpired(order)) throw new HttpError(410, "El enlace de descarga ha caducado. Escríbenos y te ayudamos.");
   if (!order.items.some((i) => i.projectId === projectId)) throw new HttpError(404, "Archivo no encontrado");
   const project = await getStore().get<Project>("projects", projectId);
-  if (!project || project.status !== "paid" || project.product === "video") throw new HttpError(404, "Archivo no encontrado");
+  if (!project || project.status !== "paid") throw new HttpError(404, "Archivo no encontrado");
   const { data, filename } = await finalFile(project);
   return new Response(new Uint8Array(data), {
     headers: {

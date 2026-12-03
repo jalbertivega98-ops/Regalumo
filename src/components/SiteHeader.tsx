@@ -23,12 +23,6 @@ const PRODUCTS_NAV = [
     icon: "🖍️",
     desc: "Sus fotos en láminas",
   },
-  {
-    href: "/video-personalizado-papa-noel-reyes-magos",
-    label: "Vídeo mágico",
-    icon: "✨",
-    desc: "Papá Noel y los Reyes le hablan",
-  },
 ];
 const EXTRA_NAV = [
   { href: "/#como-funciona", label: "Cómo funciona" },
@@ -98,12 +92,12 @@ export function SiteHeader() {
                 {n.label}
               </Link>
             ))}
-            <span aria-hidden className="mx-2 hidden h-5 w-px bg-line xl:block" />
+            <span aria-hidden className="mx-2 h-5 w-px bg-line" />
             {EXTRA_NAV.map((n) => (
               <Link
                 key={n.href}
                 href={n.href}
-                className="hidden rounded-full px-3 py-2 text-ink-soft transition-colors hover:bg-white hover:text-ink xl:block"
+                className="rounded-full px-3 py-2 text-ink-soft transition-colors hover:bg-white hover:text-ink"
               >
                 {n.label}
               </Link>
