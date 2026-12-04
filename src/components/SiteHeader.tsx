@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
+import { ChristmasLights } from "./christmas/ChristmasLights";
 
 const PRODUCTS_NAV = [
   {
@@ -140,6 +141,7 @@ export function SiteHeader() {
             </button>
           </div>
         </div>
+        <ChristmasLights hidden={scrolled || open} />
       </header>
 
       {/* Menú móvil a pantalla completa (fuera del header: su desenfoque rompería el position: fixed) */}
