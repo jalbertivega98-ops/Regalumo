@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { config } from "@/lib/config";
+import { ChristmasGreeting } from "./christmas/ChristmasGreeting";
 
 export function SiteFooter() {
   return (
@@ -57,6 +58,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-white/10">
+        <ChristmasGreeting />
         <p className="mx-auto max-w-7xl px-4 py-5 text-xs text-white/60">
           © {new Date().getFullYear()} REGALUMO. Precios en euros con IVA incluido. Productos digitales descargables. Pagos procesados por Stripe.
         </p>
