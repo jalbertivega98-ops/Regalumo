@@ -158,3 +158,11 @@ test("una página que no existe da 404 en español, sin indexar y con caminos a 
     await expect(page.getByRole("banner")).toHaveCount(1);
   }
 });
+
+test("el vídeo mágico retirado redirige de forma permanente", async ({ request }) => {
+  const r = await request.get("/video-personalizado-papa-noel-reyes-magos", { maxRedirects: 0 });
+  expect(r.status()).toBe(308);
+  expect(r.headers()["location"]).toBe("/");
+  const c = await request.get("/crear/video-magico", { maxRedirects: 0 });
+  expect(c.headers()["location"]).toBe("/crear");
+});

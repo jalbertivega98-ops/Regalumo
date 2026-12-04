@@ -20,8 +20,6 @@ export function MobileCta() {
   }, []);
 
   if (hidden) return null;
-  // En la página del vídeo mágico el botón lleva directo a su asistente.
-  const video = pathname.startsWith("/video-personalizado");
   return (
     <div
       aria-hidden={!show}
@@ -29,10 +27,10 @@ export function MobileCta() {
     >
       <div className="flex items-center gap-3">
         <p className="flex-1 text-sm leading-tight">
-          <span className="block font-bold">{video ? "Vídeo mágico" : "Pruébalo gratis"}</span>
-          <span className="text-ink-soft">{video ? "Listo en menos de 24 horas" : "Sin registro · ves el resultado antes de pagar"}</span>
+          <span className="block font-bold">Pruébalo gratis</span>
+          <span className="text-ink-soft">Sin registro · ves el resultado antes de pagar</span>
         </p>
-        <Link href={video ? "/crear/video-magico" : "/crear"} tabIndex={show ? 0 : -1} className="btn btn-primary !px-5 !py-2.5">
+        <Link href="/crear" tabIndex={show ? 0 : -1} className="btn btn-primary !px-5 !py-2.5">
           Crear
         </Link>
       </div>

@@ -29,12 +29,6 @@ const PRODUCTS_NAV = [
     icon: "🖍️",
     desc: "Sus fotos en láminas",
   },
-  {
-    href: "/video-personalizado-papa-noel-reyes-magos",
-    label: "Vídeo mágico",
-    icon: "✨",
-    desc: "Papá Noel y los Reyes le hablan",
-  },
 ];
 const EXTRA_NAV = [
   { href: "/#como-funciona", label: "Cómo funciona" },

@@ -84,11 +84,6 @@ export const supabaseFiles: FileStore = {
   async del(key) {
     check(await sb().storage.from(config.supabase.bucket).remove([key]));
   },
-  async signedUrl(key, seconds, downloadName) {
-    const res = await sb().storage.from(config.supabase.bucket).createSignedUrl(key, seconds, downloadName ? { download: downloadName } : undefined);
-    if (res.error || !res.data) return null;
-    return res.data.signedUrl;
-  },
   async delPrefix(prefix) {
     const bucket = sb().storage.from(config.supabase.bucket);
     const listed = check(await bucket.list(prefix, { limit: 1000 }));

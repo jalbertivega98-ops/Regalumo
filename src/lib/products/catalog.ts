@@ -5,12 +5,8 @@
  * 3. Regístralo en src/lib/products/generators.ts.
  * El checkout, los pedidos, las descargas y el panel lo recogen solos.
  */
-export type ProductId = "newspaper" | "escape" | "coloring" | "letter" | "video";
-/** Productos en PDF que entran en el pack de 3 regalos (el vídeo mágico va aparte). */
-export type PdfProductId = Exclude<ProductId, "video">;
-/** Modalidades del vídeo mágico: «video» es la básica (un personaje y un niño). */
-export type VideoSkuId = "video" | "video_premium" | "video_hermanos";
-export type SkuId = ProductId | "pack" | Exclude<VideoSkuId, "video">;
+export type ProductId = "newspaper" | "escape" | "coloring" | "letter";
+export type SkuId = ProductId | "pack";
 
 export interface Product {
   id: ProductId;
@@ -108,44 +104,7 @@ export const PRODUCTS: Record<ProductId, Product> = {
     estimatedCostEur: 0.001,
     accent: "#9C7426",
   },
-  video: {
-    id: "video",
-    name: "Vídeo mágico de Papá Noel o los Reyes",
-    short: "Papá Noel o su Rey Mago favorito le habla por su nombre y sabe qué ha pedido.",
-    defaultPriceCents: 999,
-    editorPath: "/crear/video-magico",
-    landingPath: "/video-personalizado-papa-noel-reyes-magos",
-    free: [
-      "Eliges personaje y rellenas sus datos en 2 minutos",
-      "Revisas todo antes de pagar",
-      "Ejemplos de demostración en la página",
-    ],
-    paid: [
-      "Vídeo de 45 a 60 segundos en 1080p, horizontal",
-      "Mensaje con su nombre, edad, carta y regalo",
-      "Enlace privado para verlo y descargarlo durante 30 días",
-    ],
-    // Coste variable real por vídeo (voz + animación + guion), ver docs/VIDEO-MAGICO.md.
-    estimatedCostEur: 2.6,
-    accent: "#C9A227",
-  },
 };
-
-/** Modalidades del vídeo mágico. Los precios son editables en el panel. */
-export const VIDEO_PLANS: Record<VideoSkuId, { name: string; short: string; defaultPriceCents: number; maxChildren: number; seconds: [number, number] }> = {
-  video: { name: "Vídeo mágico", short: "Un personaje y un niño o niña. 45 a 60 segundos.", defaultPriceCents: 999, maxChildren: 1, seconds: [45, 60] },
-  video_premium: { name: "Vídeo mágico premium", short: "Más largo y con todos los detalles: aficiones, hermanos, mascota y vuestro mensaje. 75 a 90 segundos.", defaultPriceCents: 1499, maxChildren: 1, seconds: [75, 90] },
-  video_hermanos: { name: "Pack hermanos", short: "Hasta tres niños mencionados en el mismo vídeo. 80 a 100 segundos.", defaultPriceCents: 1999, maxChildren: 3, seconds: [80, 100] },
-};
-export const VIDEO_SKUS = Object.keys(VIDEO_PLANS) as VideoSkuId[];
-
-/**
- * Precio mínimo de cada modalidad (con IVA). Por debajo se perdería dinero en el peor caso
- * (vídeo más largo + un reintento + comisión de Stripe + IVA). Ni el panel ni los códigos
- * promocionales pueden bajar de aquí. Cálculo en docs/VIDEO-MAGICO.md.
- */
-export const VIDEO_MIN_PRICE_CENTS: Record<VideoSkuId, number> = { video: 699, video_premium: 999, video_hermanos: 1199 };
-export const isVideoSku = (v: unknown): v is VideoSkuId => typeof v === "string" && v in VIDEO_PLANS;
 
 export const PACK = {
   id: "pack" as const,
@@ -155,18 +114,9 @@ export const PACK = {
 };
 
 export const PRODUCT_IDS = Object.keys(PRODUCTS) as ProductId[];
-/** Los tres productos del pack (el pack no incluye ni la carta ni el vídeo mágico). */
-export const PACK_PRODUCTS: PdfProductId[] = ["newspaper", "escape", "coloring"];
-export const inPack = (p: ProductId) => (PACK_PRODUCTS as ProductId[]).includes(p);
-export const ALL_SKUS: SkuId[] = [...PRODUCT_IDS, "pack", "video_premium", "video_hermanos"];
-export const isSkuId = (v: unknown): v is SkuId => typeof v === "string" && (ALL_SKUS as string[]).includes(v);
-
-/** Nombre comercial de cualquier modalidad que se puede pagar. */
-export function skuName(sku: SkuId): string {
-  if (sku === "pack") return PACK.name;
-  if (isVideoSku(sku)) return VIDEO_PLANS[sku].name;
-  return PRODUCTS[sku].name;
-}
+/** Los tres productos del pack (la carta va aparte). */
+export const PACK_PRODUCTS: ProductId[] = ["newspaper", "escape", "coloring"];
+export const inPack = (p: ProductId) => PACK_PRODUCTS.includes(p);
 
 export function isProductId(v: unknown): v is ProductId {
   return typeof v === "string" && v in PRODUCTS;

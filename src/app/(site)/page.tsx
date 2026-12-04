@@ -188,8 +188,8 @@ export default async function Home() {
       {/* PRODUCTOS */}
       <section id="productos" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
         <p className="reveal text-sm font-bold uppercase tracking-widest text-coral">Los regalos</p>
-        <h2 className="reveal mt-1 font-display text-4xl font-black lg:text-5xl">Regalos que nadie más tendrá</h2>
-        <p className="mt-2 max-w-2xl text-ink-soft">Los regalos en PDF tienen una prueba gratuita de verdad: introduces tus datos y ves tu resultado, no una imagen de catálogo. Y esta Navidad, un vídeo de Papá Noel o los Reyes que le habla por su nombre.</p>
+        <h2 className="reveal mt-1 font-display text-4xl font-black lg:text-5xl">Tres regalos que nadie más tendrá</h2>
+        <p className="mt-2 max-w-2xl text-ink-soft">Cada uno con una prueba gratuita de verdad: introduces tus datos y ves tu resultado, no una imagen de catálogo.</p>
         <div className="mt-8">
           <ProductCards prices={prices} />
         </div>

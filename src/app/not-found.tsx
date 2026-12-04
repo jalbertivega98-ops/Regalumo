@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-const ICON: Record<ProductId, string> = { newspaper: "📰", escape: "🗝️", coloring: "🖍️", letter: "👑", video: "✨" };
+const ICON: Record<ProductId, string> = { newspaper: "📰", escape: "🗝️", coloring: "🖍️", letter: "👑" };
 
 /** 404 en español con el menú y caminos claros hacia los regalos (en vez de la página en inglés de Next). */
 export default function NotFound() {
@@ -23,14 +23,14 @@ export default function NotFound() {
           <p className="mx-auto mt-3 max-w-xl text-ink-soft">
             Puede que el enlace esté mal escrito o que la página ya no esté. Si buscabas un regalo, empieza por aquí:
           </p>
-          <ul className="mt-8 grid gap-3 text-left sm:grid-cols-2">
+          <ul className="mt-8 grid gap-3 text-left sm:grid-cols-3">
             {(Object.keys(PRODUCTS) as ProductId[]).map((id) => (
               <li key={id}>
                 <Link href={PRODUCTS[id].editorPath} className="card flex h-full items-center gap-3 p-4 transition hover:-translate-y-0.5 sm:flex-col sm:items-start">
                   <span aria-hidden className="text-3xl">{ICON[id]}</span>
                   <span>
                     <span className="block font-display text-lg font-bold leading-tight">{PRODUCTS[id].name}</span>
-                    <span className="text-sm text-ink-soft">{id === "video" ? "Crear mi vídeo →" : "Pruébalo gratis →"}</span>
+                    <span className="text-sm text-ink-soft">Pruébalo gratis →</span>
                   </span>
                 </Link>
               </li>

@@ -135,3 +135,13 @@ describe("webhook de Stripe", () => {
     expect((await getStore().get<Order>("orders", o.id))?.status).toBe("failed");
   });
 });
+
+describe("precios guardados de productos retirados", () => {
+  it("se ignoran", async () => {
+    const { getPrices } = await import("@/lib/settings");
+    await getStore().put("settings", "prices", { newspaper: 799, video: 999, video_premium: 1499 });
+    const p = await getPrices();
+    expect(p.newspaper).toBe(799);
+    expect(Object.keys(p).sort()).toEqual(["coloring", "escape", "letter", "newspaper", "pack"]);
+  });
+});

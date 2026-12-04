@@ -46,12 +46,6 @@ La vista previa (`src/components/letter/LetterPreview.tsx`) usa las mismas medid
 así que el móvil muestra exactamente la carta del PDF. `tests/unit/letter.test.ts` recorre todas las combinaciones
 buscando restos de plantilla y comprueba que el PDF tiene las páginas esperadas.
 
-## Vídeo mágico
-
-El cuarto producto no es un PDF: se fabrica en segundo plano después del pago (guion con IA → voz →
-animación → montaje → correo) con una cola persistida en la colección `videojobs`. Todo está en
-`src/lib/video/` y se explica en [VIDEO-MAGICO.md](VIDEO-MAGICO.md).
-
 ## Privacidad por diseño
 
 - Fotos en almacenamiento privado; solo se sirven con el token del proyecto o el enlace firmado del pedido. Se eliminan los metadatos EXIF al subirlas.

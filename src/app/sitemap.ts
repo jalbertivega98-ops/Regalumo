@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SEO_PAGES } from "@/content/seo";
 import { config } from "@/lib/config";
-import { PRODUCTS } from "@/lib/products/catalog";
 
 /**
  * Fecha de la última revisión del contenido público. Cámbiala al editar textos:
@@ -23,7 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: p.product === "all" ? 0.9 : 0.8,
     })),
-    { url: `${config.siteUrl}${PRODUCTS.video.landingPath}`, lastModified: new Date("2026-11-30"), changeFrequency: "weekly", priority: 0.9 },
     ...["aviso-legal", "condiciones", "privacidad", "cookies"].map((s) => ({ url: `${config.siteUrl}/legal/${s}`, lastModified, changeFrequency: "yearly" as const, priority: 0.2 })),
   ];
 }

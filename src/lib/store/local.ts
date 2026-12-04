@@ -129,9 +129,6 @@ export const localFiles: FileStore = {
     await fs.rm(p, { force: true });
     await fs.rm(p + ".type", { force: true });
   },
-  async signedUrl() {
-    return null;
-  },
   async delPrefix(prefix) {
     await fs.rm(safe(prefix), { recursive: true, force: true });
   },
