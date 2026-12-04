@@ -8,9 +8,6 @@ import { logError } from "@/lib/errors";
  * Webhook de Stripe: ÚNICA fuente de verdad para marcar un pedido como pagado.
  * Se verifica la firma con STRIPE_WEBHOOK_SECRET sobre el cuerpo sin procesar.
  */
-/** Al pagar un vídeo mágico, la generación arranca justo después de responder a Stripe. */
-export const maxDuration = 300;
-
 export async function POST(req: Request) {
   if (!config.stripe.webhookSecret) return new Response("Webhook no configurado", { status: 503 });
   const body = await req.text();

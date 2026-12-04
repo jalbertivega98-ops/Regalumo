@@ -2,7 +2,7 @@ import Stripe from "stripe";
 import { config } from "../config";
 import { getStore } from "../store";
 import { HttpError, saveProject, type Project } from "../projects";
-import { PACK_PRODUCTS, PRODUCTS, VIDEO_MIN_PRICE_CENTS, formatEur, isVideoSku, skuName, type ProductId, type SkuId } from "../products/catalog";
+import { PACK, PRODUCTS, PRODUCT_IDS, formatEur, type ProductId, type SkuId } from "../products/catalog";
 import { getPrices, findPromo, type Promo } from "../settings";
 import { randomId, sign, verify } from "../security/tokens";
 import { bump, track } from "../analytics";
@@ -78,9 +78,7 @@ export async function quote(sku: SkuId, promoCode?: string) {
     promo = await findPromo(promoCode);
     if (!promo) throw new HttpError(400, "El código promocional no es válido o ha caducado.");
   }
-  let amount = promo ? Math.max(50, Math.round((list * (100 - promo.percentOff)) / 100)) : list;
-  // El vídeo tiene costes reales por pedido: un descuento nunca lo deja por debajo del mínimo sin pérdidas.
-  if (isVideoSku(sku)) amount = Math.max(amount, Math.min(list, VIDEO_MIN_PRICE_CENTS[sku]));
+  const amount = promo ? Math.max(50, Math.round((list * (100 - promo.percentOff)) / 100)) : list;
   return { list, amount, promo };
 }
 
@@ -89,13 +87,13 @@ export async function startCheckout(opts: { project: Project; sku: SkuId; promoC
   const { project, sku } = opts;
   if (!opts.consent) throw new HttpError(400, "Debes aceptar el suministro inmediato del contenido digital para continuar.");
   if (project.status === "paid") throw new HttpError(409, "Este proyecto ya está pagado.");
-  if (project.product === "video" ? !isVideoSku(sku) : sku !== "pack" && sku !== project.product) throw new HttpError(400, "Producto no válido para este proyecto.");
+  if (sku !== "pack" && sku !== project.product) throw new HttpError(400, "Producto no válido para este proyecto.");
   const mode = paymentsMode();
   if (mode === "off") throw new HttpError(503, "Los pagos todavía no están configurados. Vuelve pronto.");
 
   const { list, amount, promo } = await quote(sku, opts.promoCode);
   const items: OrderItem[] =
-    sku === "pack" ? PACK_PRODUCTS.map((p) => ({ product: p, projectId: p === project.product ? project.id : null })) : [{ product: project.product, projectId: project.id }];
+    sku === "pack" ? PRODUCT_IDS.map((p) => ({ product: p, projectId: p === project.product ? project.id : null })) : [{ product: sku, projectId: project.id }];
   const id = "ord_" + randomId(10);
   const order: Order = {
     id,
@@ -114,7 +112,7 @@ export async function startCheckout(opts: { project: Project; sku: SkuId; promoC
     campaign: opts.campaign,
   };
   const successUrl = orderUrl(id);
-  const name = skuName(sku);
+  const name = sku === "pack" ? PACK.name : PRODUCTS[sku].name;
 
   if (mode === "mock") {
     await getStore().put("orders", id, order);
@@ -131,10 +129,7 @@ export async function startCheckout(opts: { project: Project; sku: SkuId; promoC
         price_data: {
           currency: "eur",
           unit_amount: amount,
-          product_data: {
-            name: `REGALUMO · ${name}`,
-            description: project.product === "video" ? "Vídeo personalizado (se prepara tras el pago y se entrega por enlace privado)" : "Producto digital personalizado (PDF descargable)",
-          },
+          product_data: { name: `REGALUMO · ${name}`, description: "Producto digital personalizado (PDF descargable)" },
         },
       },
     ],
@@ -191,23 +186,11 @@ export async function fulfillOrder(orderId: string, payment: { amountTotal: numb
   await track("purchase", { product: order.sku });
   await track("revenue_cents", { product: order.sku, by: order.amountCents });
   const src = order.source ?? "directo";
-  await bump(["f:paid", `f:paid:${order.sku}`, ...(isVideoSku(order.sku) && order.sku !== "video" ? ["f:paid:video"] : []), `fs:${src}:paid`, ...(order.campaign ? [`campp:${src}|${order.campaign}`] : [])]);
+  await bump(["f:paid", `f:paid:${order.sku}`, `fs:${src}:paid`, ...(order.campaign ? [`campp:${src}|${order.campaign}`] : [])]);
   await bump([`rev:${src}`], { by: order.amountCents });
 
-  // Vídeo mágico: se encola la generación (guion, voz, animación y montaje) en segundo plano.
-  const videoItem = order.items.find((i) => i.product === "video" && i.projectId);
-  if (videoItem?.projectId) {
-    const { enqueueVideo } = await import("../video/jobs");
-    await enqueueVideo({ projectId: videoItem.projectId, orderId: order.id });
-    if (order.email) {
-      const { videoOrderEmail } = await import("../video/emails");
-      await sendEmail(order.email, "Estamos preparando tu vídeo mágico ✨", videoOrderEmail({ orderUrl: orderUrl(order.id), total: formatEur(order.amountCents), plan: skuName(order.sku) }));
-    }
-    return order;
-  }
-
   if (order.email) {
-    const items = [skuName(order.sku)];
+    const items = order.sku === "pack" ? [PACK.name] : [PRODUCTS[order.sku].name];
     await sendEmail(order.email, "Tu regalo de REGALUMO está listo", purchaseEmail({ orderUrl: orderUrl(order.id), myOrdersUrl: `${config.siteUrl}/mis-pedidos`, items, total: formatEur(order.amountCents) }));
   }
   return order;
