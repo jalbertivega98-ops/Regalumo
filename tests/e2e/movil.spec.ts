@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const PAGES = ["/", "/crear", "/crear/periodico", "/crear/escape-room", "/crear/libro-colorear", "/periodico-personalizado", "/escape-room-personalizado", "/foto-para-colorear", "/legal/privacidad", "/mis-pedidos", "/no-existe"];
+const PAGES = ["/", "/crear", "/crear/periodico", "/crear/escape-room", "/crear/libro-colorear", "/crear/carta-reyes-magos", "/carta-de-los-reyes-magos-personalizada", "/periodico-personalizado", "/escape-room-personalizado", "/foto-para-colorear", "/legal/privacidad", "/mis-pedidos", "/no-existe"];
 
 for (const p of PAGES) {
   test(`móvil ${p}: sin desplazamiento horizontal`, async ({ page }) => {

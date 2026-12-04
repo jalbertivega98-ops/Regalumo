@@ -3,13 +3,13 @@ import { useState } from "react";
 import { api, forgetToken } from "@/lib/client";
 
 /** Borrado inmediato del proyecto y de todas sus fotos. */
-export function DeleteProject({ projectId, token, redirect }: { projectId: string; token: string; redirect: string }) {
+export function DeleteProject({ projectId, token, redirect, label = "Borrar este proyecto y sus fotos" }: { projectId: string; token: string; redirect: string; label?: string }) {
   const [ask, setAsk] = useState(false);
   const [busy, setBusy] = useState(false);
   if (!ask)
     return (
       <button type="button" className="text-sm underline text-ink-soft" onClick={() => setAsk(true)}>
-        Borrar este proyecto y sus fotos
+        {label}
       </button>
     );
   return (

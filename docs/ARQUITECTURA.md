@@ -32,6 +32,20 @@
 
 Pagos, pedidos, descargas, panel, analítica, límites y borrado funcionan sin cambios.
 
+## Carta de los Reyes Magos o Papá Noel
+
+Producto en PDF sin coste por pedido (4,99 €, fuera del pack de 3). Todo está en `src/lib/letter/`:
+
+- `model.ts`: datos (quién firma, carta mágica o carta del secreto, hasta 3 peques, logros, retos…).
+- `compose.ts`: redacta el texto con plantillas propias que concuerdan en género y número
+  (`{niño|niña|niños|niñas}`, `{uno|varios}`, `[un Rey|los tres]`) y calcula el tamaño de letra para que quepa en un A4.
+- `art.ts`: dibujos vectoriales (coronas, estrella, acebo, lacre, marcos) compartidos por el PDF y la vista previa.
+- `pdf.tsx`: carta A4 + un diploma o nombramiento apaisado por peque + página de recortables (etiqueta del sobre y sellos).
+
+La vista previa (`src/components/letter/LetterPreview.tsx`) usa las mismas medidas en puntos convertidas a `cqw`,
+así que el móvil muestra exactamente la carta del PDF. `tests/unit/letter.test.ts` recorre todas las combinaciones
+buscando restos de plantilla y comprueba que el PDF tiene las páginas esperadas.
+
 ## Privacidad por diseño
 
 - Fotos en almacenamiento privado; solo se sirven con el token del proyecto o el enlace firmado del pedido. Se eliminan los metadatos EXIF al subirlas.

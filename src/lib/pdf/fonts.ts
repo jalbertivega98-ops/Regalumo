@@ -53,6 +53,15 @@ export function registerFonts() {
       { src: f("caveat-latin-700-normal.woff"), fontWeight: 700 },
     ],
   });
+  Font.register({
+    family: "Cormorant",
+    fonts: [
+      { src: f("cormorant-garamond-latin-500-normal.woff"), fontWeight: 500 },
+      { src: f("cormorant-garamond-latin-500-italic.woff"), fontWeight: 500, fontStyle: "italic" },
+      { src: f("cormorant-garamond-latin-700-normal.woff"), fontWeight: 700 },
+    ],
+  });
+  Font.register({ family: "GreatVibes", src: f("great-vibes-latin-400-normal.woff") });
   // Sin guiones automáticos: el español se parte mal con el algoritmo inglés.
   // Las palabras muy largas se trocean para que nunca se salgan de su columna.
   Font.registerHyphenationCallback((word) => (word.length > 16 ? word.match(/.{1,12}/g) ?? [word] : [word]));

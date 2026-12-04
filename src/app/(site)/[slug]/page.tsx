@@ -10,6 +10,7 @@ import { EscapeShowcase } from "@/components/showcase/EscapeShowcase";
 import { EscapeSales } from "@/components/showcase/EscapeSales";
 import { escapeSample } from "@/components/showcase/samples";
 import { ProductCards } from "@/components/ProductCards";
+import { LetterShowcase } from "@/components/letter/LetterShowcase";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/seo/meta";
@@ -20,6 +21,7 @@ const QUICK_FORMAT: Record<string, string> = {
   newspaper: "PDF A3 para imprimir",
   escape: "PDF para imprimir en casa",
   coloring: "PDF A4 para imprimir",
+  letter: "PDF A4 para imprimir",
 };
 
 export const dynamicParams = false;
@@ -85,6 +87,9 @@ export default async function SeoLanding({ params }: { params: Promise<{ slug: s
                   : escapeSample(page.slug === "escape-room-para-imprimir" ? "caesar" : "numbers")
               }
             />
+          )}
+          {page.visual === "letter" && (
+            <LetterShowcase variant={page.slug === "carta-de-papa-noel-personalizada" ? "papanoel" : page.slug === "carta-de-los-reyes-magos-para-decir-la-verdad" ? "verdad" : "reyes"} />
           )}
           {page.visual === "all" && <ColoringShowcase eager />}
         </div>

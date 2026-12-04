@@ -7,6 +7,12 @@ import { ChristmasLights } from "./christmas/ChristmasLights";
 
 const PRODUCTS_NAV = [
   {
+    href: "/carta-de-los-reyes-magos-personalizada",
+    label: "Carta Reyes",
+    icon: "👑",
+    desc: "Los Reyes o Papá Noel le escriben",
+  },
+  {
     href: "/periodico-personalizado",
     label: "Periódico",
     icon: "📰",
@@ -82,7 +88,7 @@ export function SiteHeader() {
               <Link
                 key={n.href}
                 href={n.href}
-                className={`group flex items-center gap-1.5 rounded-full px-3 py-2 transition-colors hover:bg-white ${pathname === n.href ? "bg-white" : ""}`}
+                className={`group flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 transition-colors hover:bg-white xl:px-3 ${pathname === n.href ? "bg-white" : ""}`}
               >
                 <span
                   aria-hidden
@@ -93,12 +99,12 @@ export function SiteHeader() {
                 {n.label}
               </Link>
             ))}
-            <span aria-hidden className="mx-2 h-5 w-px bg-line" />
+            <span aria-hidden className="mx-2 hidden h-5 w-px bg-line 2xl:block" />
             {EXTRA_NAV.map((n) => (
               <Link
                 key={n.href}
                 href={n.href}
-                className="rounded-full px-3 py-2 text-ink-soft transition-colors hover:bg-white hover:text-ink"
+                className="hidden whitespace-nowrap rounded-full px-3 py-2 text-ink-soft transition-colors hover:bg-white hover:text-ink 2xl:block"
               >
                 {n.label}
               </Link>
