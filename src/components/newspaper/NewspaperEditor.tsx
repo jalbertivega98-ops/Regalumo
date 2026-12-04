@@ -452,9 +452,10 @@ export function NewspaperEditor() {
           </Section>
 
           <Section n={7} title="Fechas importantes y firma">
+            <p className="hint">Años («1990 · Llega Javier») o, para una boda o una fiesta, horas: con «12:30 · Ceremonia» la sección pasa a llamarse «Programa del día».</p>
             {data.dates.map((x, i) => (
               <div key={i} className="flex gap-2">
-                <input className="field max-w-28" maxLength={20} disabled={paid} aria-label={`Fecha ${i + 1}: año o fecha`} placeholder="Año o fecha" value={x.date} onChange={(e) => update({ dates: data.dates.map((y, j) => (j === i ? { ...y, date: e.target.value } : y)) })} />
+                <input className="field max-w-28" maxLength={20} disabled={paid} aria-label={`Fecha ${i + 1}: año, fecha u hora`} placeholder="Año, fecha u hora" value={x.date} onChange={(e) => update({ dates: data.dates.map((y, j) => (j === i ? { ...y, date: e.target.value } : y)) })} />
                 <input className="field" maxLength={LIMITS.dateLabel} disabled={paid} aria-label={`Fecha ${i + 1}: qué pasó`} placeholder="Qué pasó" value={x.label} onChange={(e) => update({ dates: data.dates.map((y, j) => (j === i ? { ...y, label: e.target.value } : y)) })} />
                 {!paid && <button type="button" aria-label="Quitar fecha" className="px-2 text-coral-dark" onClick={() => update({ dates: data.dates.filter((_, j) => j !== i) })}>✕</button>}
               </div>

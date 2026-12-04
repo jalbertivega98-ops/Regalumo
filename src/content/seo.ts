@@ -748,6 +748,24 @@ export const SEO_PAGES: SeoPage[] = [
         ],
       },
       {
+        h2: "El periódico de boda para los invitados",
+        paragraphs: [
+          "Si lo vais a dejar en cada plato del banquete, la portada puede hacer de programa y de menú a la vez. Así lo montan muchas parejas:",
+        ],
+        bullets: [
+          "El horario en «Fechas»: «12:30 · Ceremonia», «14:00 · Banquete», «18:00 · Baile». Con horas, la sección se titula sola «Programa del día».",
+          "El menú como una de las anécdotas, con título «El menú».",
+          "La historia de cómo os conocisteis en la noticia principal.",
+          "Unas líneas de agradecimiento como frase destacada: «Gracias por acompañarnos en el día más feliz».",
+        ],
+      },
+      {
+        h2: "¿Plantilla de Canva o editor online?",
+        paragraphs: [
+          "Con una plantilla de Word o Canva tienes que maquetar tú: cuadrar columnas, tipos de letra y fotos. Aquí escribes en un formulario, desde el móvil, y la portada se compone sola en A3, con tres estilos para elegir. Ves el resultado gratis antes de pagar y el PDF final está listo para la imprenta o la copistería.",
+        ],
+      },
+      {
         h2: "Prepararlo entre varios",
         paragraphs: [
           "Lo más bonito es que participe más gente. Pide una frase a cada hermano, amigo o padrino unos días antes, escoge las mejores y añádelas como mensajes. Puedes volver al proyecto tantas veces como quieras antes de pagar.",
@@ -757,6 +775,8 @@ export const SEO_PAGES: SeoPage[] = [
     faq: [
       { q: "¿Puedo imprimir muchas copias para los invitados?", a: "Sí. Para uso privado puedes imprimir todas las copias que necesites del PDF que compras." },
       { q: "¿Cuánto cuesta?", a: "6,99 € por el PDF sin marca de agua. Crear y ver la portada es gratis." },
+      { q: "¿Cuánto cuesta imprimir las copias para el banquete?", a: "Depende de la copistería. Es una sola hoja: puedes imprimirla en A4 o en A3 doblado, y en papel algo grueso queda mejor. Al ser tu PDF, puedes pedir presupuesto donde prefieras." },
+      { q: "¿Puedo poner el horario y el menú?", a: "Sí. El horario va en las fechas (escribe horas como «12:30» y la sección pasa a llamarse «Programa del día») y el menú en una de las anécdotas." },
       { q: "¿Qué plantilla queda mejor para una boda?", a: "La clásica da un aire de diario de toda la vida y la vintage, en sepia, queda muy elegante enmarcada. Puedes cambiar de una a otra sin perder lo escrito." },
     ],
     related: ["regalo-de-aniversario-original", "periodico-personalizado", "regalo-personalizado-con-foto"],
