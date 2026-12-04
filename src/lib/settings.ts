@@ -8,6 +8,7 @@ export function defaultPrices(): Prices {
     newspaper: PRODUCTS.newspaper.defaultPriceCents,
     escape: PRODUCTS.escape.defaultPriceCents,
     coloring: PRODUCTS.coloring.defaultPriceCents,
+    letter: PRODUCTS.letter.defaultPriceCents,
     pack: PACK.defaultPriceCents,
   };
 }

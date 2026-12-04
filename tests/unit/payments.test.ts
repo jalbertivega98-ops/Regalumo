@@ -142,6 +142,6 @@ describe("precios guardados de productos retirados", () => {
     await getStore().put("settings", "prices", { newspaper: 799, video: 999, video_premium: 1499 });
     const p = await getPrices();
     expect(p.newspaper).toBe(799);
-    expect(Object.keys(p).sort()).toEqual(["coloring", "escape", "newspaper", "pack"]);
+    expect(Object.keys(p).sort()).toEqual(["coloring", "escape", "letter", "newspaper", "pack"]);
   });
 });

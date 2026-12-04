@@ -7,6 +7,7 @@ const VISUAL: Record<ProductId, { bg: string; tag: string }> = {
   newspaper: { bg: "bg-coral/15", tag: "Cumpleaños, bodas, jubilaciones" },
   escape: { bg: "bg-violet/15", tag: "De 5 años a adultos" },
   coloring: { bg: "bg-mint/15", tag: "Mascotas, familia, viajes" },
+  letter: { bg: "bg-[#F5E8C8]", tag: "Reyes Magos y Papá Noel" },
 };
 
 function MiniNewspaper() {
@@ -43,6 +44,24 @@ function MiniColoring() {
   );
 }
 
+function MiniLetter() {
+  return (
+    <div className="mx-auto w-44 rotate-[-3deg] rounded-sm bg-[radial-gradient(ellipse_at_50%_40%,#FCF5E3_0%,#F5E8C8_65%,#E6CF9F_100%)] p-3 shadow-lg ring-1 ring-[#9C7426]/40" aria-hidden>
+      <p className="text-center text-[9px] font-bold tracking-[0.25em] text-[#9C7426]">♛ ♛ ♛</p>
+      <p className="mt-1 font-serif text-lg italic leading-none text-[#3A2414]">Querida Lucía:</p>
+      <div className="mt-2 space-y-1">
+        {[1, 2, 3, 4].map((i) => (
+          <div key={i} className="h-1 rounded bg-[#3A2414]/25" />
+        ))}
+      </div>
+      <div className="mt-2 flex items-center justify-between">
+        <span className="grid size-7 place-items-center rounded-full bg-[#8E1B24] text-[7px] font-bold text-[#F4D3C2]">MGB</span>
+        <span className="font-serif text-xs italic text-[#3A2414]">Melchor</span>
+      </div>
+    </div>
+  );
+}
+
 function MiniEscape() {
   return (
     <div className="mx-auto w-44 rotate-[3deg] rounded-xl bg-white p-3 shadow-lg" aria-hidden>
@@ -72,6 +91,8 @@ export function ProductCards({ prices }: { prices: Prices }) {
                 <MiniNewspaper />
               ) : id === "escape" ? (
                 <MiniEscape />
+              ) : id === "letter" ? (
+                <MiniLetter />
               ) : (
                 <MiniColoring />
               )}

@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { api, eur, getPackCredit } from "@/lib/client";
-import { PACK, PRODUCTS, type ProductId } from "@/lib/products/catalog";
+import { PACK, PRODUCTS, inPack, type ProductId } from "@/lib/products/catalog";
 import { trackStep, visitSource } from "@/lib/track-client";
 
 interface Props {
@@ -19,6 +19,8 @@ interface Props {
 /** Panel de compra: muestra qué es gratis y qué incluye el pago, y lleva a Stripe Checkout. */
 export function UnlockPanel({ product, projectId, token, ensureProject, disabledReason, beforePay }: Props) {
   const info = PRODUCTS[product];
+  // La carta (y cualquier regalo fuera del pack) se compra suelta: sin opción ni canje de pack.
+  const packable = inPack(product);
   const [prices, setPrices] = useState<{ single: number; pack: number } | null>(null);
   const [emails, setEmails] = useState(false);
   const [sku, setSku] = useState<"single" | "pack">("single");
@@ -115,7 +117,7 @@ export function UnlockPanel({ product, projectId, token, ensureProject, disabled
         </ul>
       </div>
 
-      {pack && (
+      {pack && packable && (
         <div className="mt-4 rounded-2xl border-2 border-mint p-4 text-sm">
           <p className="font-bold">Tienes un pack de 3 regalos.</p>
           <p className="mt-1">Puedes usar tu hueco de «{info.name}» sin pagar de nuevo.</p>
@@ -125,6 +127,7 @@ export function UnlockPanel({ product, projectId, token, ensureProject, disabled
         </div>
       )}
 
+      {packable && (
       <fieldset className="mt-5 grid gap-2 sm:grid-cols-2">
         <legend className="label">Elige</legend>
         <label className={`rounded-2xl border-2 p-3 cursor-pointer has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-violet ${sku === "single" ? "border-ink" : "border-line"}`}>
@@ -139,6 +142,7 @@ export function UnlockPanel({ product, projectId, token, ensureProject, disabled
           <span className="hint block">Este regalo + los otros dos productos cuando quieras.{prices ? ` Sale a ${eur(Math.floor(prices.pack / 3))} cada uno.` : ""}</span>
         </label>
       </fieldset>
+      )}
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <div>

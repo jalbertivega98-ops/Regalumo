@@ -10,6 +10,7 @@ const ICON: Record<ProductId, { i: string; bg: string; tag: string }> = {
   newspaper: { i: "📰", bg: "bg-coral/15", tag: "Cumpleaños, bodas, jubilaciones" },
   escape: { i: "🗝️", bg: "bg-violet/15", tag: "De 5 años a adultos" },
   coloring: { i: "🖍️", bg: "bg-mint/15", tag: "Con tus propias fotos" },
+  letter: { i: "👑", bg: "bg-[#F5E8C8]", tag: "Reyes Magos y Papá Noel" },
 };
 
 export default async function Crear() {

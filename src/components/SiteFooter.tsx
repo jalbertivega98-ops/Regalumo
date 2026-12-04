@@ -33,6 +33,9 @@ export function SiteFooter() {
             <li><Link href="/regalo-personalizado-con-foto">Regalo personalizado con foto</Link></li>
             <li><Link href="/regalos-de-navidad-personalizados">Regalos de Navidad</Link></li>
             <li><Link href="/regalos-de-reyes-para-ninos">Regalos de Reyes para niños</Link></li>
+            <li><Link href="/carta-de-los-reyes-magos-personalizada">Carta de los Reyes Magos</Link></li>
+            <li><Link href="/carta-de-papa-noel-personalizada">Carta de Papá Noel</Link></li>
+            <li><Link href="/carta-de-los-reyes-magos-para-decir-la-verdad">Carta para decir la verdad</Link></li>
             <li><Link href="/regalo-para-abuelos-personalizado">Regalo para abuelos</Link></li>
             <li><Link href="/regalo-amigo-invisible-original">Amigo invisible original</Link></li>
             <li><Link href="/periodico-de-boda">Periódico de boda</Link></li>

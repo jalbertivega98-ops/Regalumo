@@ -14,7 +14,7 @@ export interface SeoPage {
   h1: string;
   intro: string;
   product: ProductId | "all";
-  visual: "newspaper" | "escape" | "coloring" | "all";
+  visual: "newspaper" | "escape" | "coloring" | "letter" | "all";
   cta: string;
   /** Enlace del botón si no es el editor del producto (p. ej. con una temática ya elegida). */
   ctaHref?: string;
@@ -603,7 +603,7 @@ export const SEO_PAGES: SeoPage[] = [
       { q: "¿Hay un pack con los tres regalos?", a: "Sí, el pack de periódico, escape room y libro para colorear cuesta 19,99 €." },
       { q: "¿Puedo probarlo antes?", a: "Sí. Todas las herramientas tienen una prueba gratuita real, sin registro ni tarjeta." },
     ],
-    related: ["escape-room-de-navidad", "regalos-de-reyes-para-ninos", "regalo-amigo-invisible-original"],
+    related: ["carta-de-papa-noel-personalizada", "escape-room-de-navidad", "regalos-de-reyes-para-ninos"],
   },
   {
     slug: "regalo-de-ultima-hora",
@@ -925,6 +925,13 @@ export const SEO_PAGES: SeoPage[] = [
     cta: "Crear su regalo de Reyes",
     sections: [
       {
+        h2: "Una carta de los Reyes Magos con su nombre",
+        paragraphs: [
+          "Para la noche del 5: Melchor, Gaspar y Baltasar le contestan por su nombre, saben lo que ha hecho bien este año y le dejan un Diploma Real de Buen Comportamiento. Si ya pregunta quiénes son los Reyes, hay una versión para contarle el secreto con cariño.",
+        ],
+        links: ["carta-de-los-reyes-magos-personalizada", "carta-de-los-reyes-magos-para-decir-la-verdad"],
+      },
+      {
         h2: "Un libro para colorear con su familia",
         paragraphs: [
           "Elige fotos de los peques, los abuelos o la mascota y conviértelas en láminas para colorear. El libro tiene portada con título y hasta 12 láminas. Para los más pequeños, el estilo infantil tiene menos detalles y trazos más gruesos.",
@@ -948,10 +955,10 @@ export const SEO_PAGES: SeoPage[] = [
     ],
     faq: [
       { q: "¿Para qué edades sirve?", a: "El libro para colorear tiene un estilo infantil para los más pequeños. El escape room tiene retos desde 5 años hasta adultos." },
-      { q: "¿Cuánto cuesta?", a: "El libro para colorear cuesta 7,99 € y el escape room 9,99 €. El pack con los tres regalos cuesta 19,99 €." },
+      { q: "¿Cuánto cuesta?", a: "La carta de los Reyes cuesta 4,99 €, el libro para colorear 7,99 € y el escape room 9,99 €. El pack con periódico, escape room y libro cuesta 19,99 €." },
       { q: "¿Llega a tiempo?", a: "Sí. No hay envío: el PDF se descarga justo después del pago, aunque sea la noche del 5 de enero." },
     ],
-    related: ["regalos-de-navidad-personalizados", "libro-para-colorear-personalizado", "escape-room-para-cumpleanos"],
+    related: ["carta-de-los-reyes-magos-personalizada", "regalos-de-navidad-personalizados", "libro-para-colorear-personalizado"],
   },
   {
     slug: "regalo-amigo-invisible-original",
@@ -1116,6 +1123,204 @@ export const SEO_PAGES: SeoPage[] = [
       { q: "¿Cuánto cuesta?", a: "El periódico cuesta 6,99 € y el libro para colorear 7,99 €. El pack con los tres regalos cuesta 19,99 €." },
     ],
     related: ["periodico-de-cumpleanos", "regalo-de-aniversario-original", "regalos-de-navidad-personalizados"],
+  },
+  {
+    slug: "carta-de-los-reyes-magos-personalizada",
+    label: "Carta de los Reyes Magos personalizada",
+    title: "Carta de los Reyes Magos personalizada",
+    description:
+      "Carta de los Reyes Magos con el nombre de tu peque, lo que ha hecho bien y lo que ha pedido. Con diploma real y sobre. Gratis para ver, PDF al momento.",
+    eyebrow: "Carta de los Reyes Magos",
+    h1: "La carta de los Reyes Magos que le contesta por su nombre",
+    intro:
+      "Melchor, Gaspar y Baltasar (o uno solo de ellos) responden a su carta: le llaman por su nombre, saben lo que ha hecho bien este año, han leído lo que ha pedido y le dejan un pequeño reto. Escribes tres datos, ves la carta entera gratis y, si te gusta, descargas el PDF con su diploma real, la etiqueta del sobre y los sellos de lacre.",
+    product: "letter",
+    visual: "letter",
+    cta: "Escribir su carta gratis",
+    sections: [
+      {
+        h2: "Qué dice la carta",
+        paragraphs: [
+          "No es una plantilla con un hueco para el nombre. El texto se redacta con lo que tú eliges y concuerda en todo: «querida» o «querido», «estás» o «estáis» si son hermanos, «nos ha hecho felices» si escriben los tres Reyes o «me ha hecho feliz» si escribe solo Baltasar.",
+        ],
+        bullets: [
+          "Su nombre, su edad («¡Seis años ya!») y su ciudad («nuestros camellos ya se saben el camino hasta Zaragoza»).",
+          "Lo que ha hecho bien: ayudar en casa, esforzarse en el cole, cuidar de sus hermanos, ser valiente… y algo especial con tus palabras.",
+          "Lo que ha pedido, sin prometer nada concreto: «haremos todo lo posible para que la noche de Reyes sea muy especial».",
+          "Un pequeño reto en tono cariñoso, como recoger los juguetes o probar la verdura.",
+          "Saludos para la familia, firma de los tres Reyes y una posdata con gracia.",
+        ],
+      },
+      {
+        h2: "Qué incluye el PDF",
+        paragraphs: ["Todo para que la sorpresa salga redonda la noche del 5 de enero:"],
+        bullets: [
+          "La carta en A4, con papel de pergamino (o fondo blanco para ahorrar tinta), estrella de Oriente, coronas y sello de lacre.",
+          "Un Diploma Real de Buen Comportamiento para cada peque, con su nombre y lo que ha hecho bien.",
+          "Etiqueta para el sobre («Correo Real de Oriente · Entrega en mano») y tres sellos de lacre para recortar.",
+          "Consejos para entregarla: en el buzón unos días antes o encima de los regalos la mañana del 6.",
+        ],
+      },
+      {
+        h2: "Hermanos, un solo Rey o la carta del secreto",
+        paragraphs: [
+          "Puedes poner hasta tres hermanos en la misma carta y cada uno recibe su diploma. Si tu peque tiene un Rey favorito, la puede firmar solo Melchor, Gaspar o Baltasar. Y si ya empieza a preguntar, hay una versión distinta para contarle la verdad con cariño.",
+        ],
+        links: ["carta-de-los-reyes-magos-para-decir-la-verdad", "carta-de-papa-noel-personalizada", "diploma-de-los-reyes-magos"],
+      },
+      {
+        h2: "Sin envíos ni esperas",
+        paragraphs: [
+          "En enero los paquetes se retrasan. La carta es un PDF: se descarga justo después del pago, aunque sea la tarde del 5 de enero, y se imprime en casa o en cualquier copistería. En la carta y el diploma no aparece ninguna marca de REGALUMO, para que la magia sea solo de los Reyes.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "¿Cuánto cuesta?", a: "4,99 € la carta completa, con un diploma por cada peque, la etiqueta del sobre y los sellos. Antes de pagar ves la carta entera gratis." },
+      { q: "¿Puedo cambiar el texto?", a: "Sí. Puedes elegir otra versión de la redacción o retocar el texto a mano. El saludo, las firmas y la posdata se mantienen con su formato." },
+      { q: "¿En qué papel la imprimo?", a: "Vale cualquier A4, pero queda mucho mejor en papel algo grueso, de 120 a 160 g. Si quieres ahorrar tinta, elige el fondo blanco en lugar del pergamino." },
+      { q: "¿Promete los regalos que ha pedido?", a: "No. La carta dice que los Reyes han leído lo que pide y que harán todo lo posible, pero no promete nada concreto: eso lo decides tú." },
+      { q: "¿Sirve para varios hermanos?", a: "Sí, hasta tres en la misma carta. El texto pasa a plural («Queridos Lucía e Iván») y cada uno tiene su propio diploma." },
+    ],
+    related: ["carta-de-papa-noel-personalizada", "carta-de-los-reyes-magos-para-decir-la-verdad", "regalos-de-reyes-para-ninos"],
+  },
+  {
+    slug: "carta-de-papa-noel-personalizada",
+    label: "Carta de Papá Noel personalizada",
+    title: "Carta de Papá Noel personalizada para imprimir",
+    description:
+      "Carta de Papá Noel con su nombre, su edad y lo que ha hecho bien este año, y certificado de la lista de niños buenos. Gratis para ver, PDF al momento.",
+    eyebrow: "Carta de Papá Noel",
+    h1: "Una carta de Papá Noel escrita para tu peque",
+    intro:
+      "Papá Noel le contesta desde el Polo Norte: sus elfos lo han apuntado todo en su gran libro, sabe lo que ha pedido y le recuerda dejar galletas y una zanahoria para los renos. Además, recibe su Certificado Oficial de la Lista de Niños Buenos. La ves gratis con sus datos y la descargas al momento.",
+    product: "letter",
+    visual: "letter",
+    cta: "Escribir la carta de Papá Noel",
+    ctaHref: "/crear/carta-reyes-magos?de=papanoel",
+    sections: [
+      {
+        h2: "Antes de Nochebuena o junto a los regalos",
+        paragraphs: [
+          "Tú eliges cuándo la va a encontrar. Si llega unos días antes, Papá Noel le cuenta que los elfos trabajan a toda máquina y que pasará la noche del 24. Si la deja junto al árbol, la carta empieza con «si estás leyendo esto, es que anoche pasé por tu casa con mi trineo».",
+        ],
+      },
+      {
+        h2: "Qué incluye",
+        bullets: [
+          "Carta A4 con cabecera del Taller de Papá Noel, copo de nieve, acebo y sello de lacre.",
+          "Certificado Oficial de la Lista de Niños Buenos para cada peque, con insignias como «Ayuda en casa» o «Generosidad».",
+          "Etiqueta del sobre «Correo del Polo Norte» y sellos para recortar.",
+          "Versión para hermanos (hasta tres) y fondo blanco para ahorrar tinta.",
+        ],
+        paragraphs: ["Un PDF con todo lo necesario para prepararla en diez minutos:"],
+      },
+      {
+        h2: "Cómo hacerla todavía más mágica",
+        paragraphs: [
+          "Imprímela en papel algo grueso, enróllala con una cinta roja y déjala en el buzón con el sello de lacre. Si añades un detalle que solo Papá Noel podría saber, como «aprendiste a nadar sin manguitos», el efecto es inmediato.",
+        ],
+        links: ["carta-de-los-reyes-magos-personalizada", "escape-room-de-navidad"],
+      },
+    ],
+    faq: [
+      { q: "¿Cuánto cuesta?", a: "4,99 €, con el certificado de niño bueno, la etiqueta del sobre y los sellos incluidos. Ves la carta completa gratis antes de pagar." },
+      { q: "¿Aparece vuestra marca en la carta?", a: "No. Ni la carta ni el certificado llevan logotipos: solo la página de recortables, que es para quien prepara la sorpresa, lleva una línea pequeña al pie." },
+      { q: "¿Puedo hacer también la de los Reyes Magos?", a: "Sí. En el mismo editor eliges quién firma: Papá Noel, los tres Reyes Magos o uno solo de ellos." },
+    ],
+    related: ["carta-de-los-reyes-magos-personalizada", "regalos-de-navidad-personalizados", "escape-room-de-navidad"],
+  },
+  {
+    slug: "carta-de-los-reyes-magos-para-decir-la-verdad",
+    label: "Carta para decir la verdad sobre los Reyes",
+    title: "Carta de los Reyes Magos para decir la verdad",
+    description:
+      "Carta de los Reyes Magos para contar a tu hijo o hija quiénes son, con cariño y sin romper la magia, y su nombramiento de Paje Real. Lista para imprimir.",
+    eyebrow: "El secreto de los Reyes",
+    h1: "Carta de los Reyes Magos para contarle la verdad sin romper la magia",
+    intro:
+      "Llega un día en que pregunta: «¿los Reyes sois vosotros?». Esta carta, firmada por los propios Reyes Magos, le cuenta con cariño que sus ayudantes en casa siempre fueron quienes más le quieren, y le nombra Paje Real con una misión: guardar el secreto para los más pequeños. Personalizada con su nombre, su edad y un recuerdo vuestro.",
+    product: "letter",
+    visual: "letter",
+    cta: "Preparar la carta del secreto",
+    ctaHref: "/crear/carta-reyes-magos?tipo=verdad",
+    sections: [
+      {
+        h2: "Cómo cuenta el secreto",
+        paragraphs: [
+          "La carta no dice «los Reyes no existen». Explica que hay tantos niños en el mundo que los Reyes eligen en cada casa a sus mejores ayudantes, y que la magia de esa noche es el cariño de quienes le quieren convertido en sorpresa. La ilusión no se acaba: cambia de lado.",
+        ],
+        bullets: [
+          "Le llama por su nombre y reconoce que hace preguntas muy listas.",
+          "Nombra a sus ayudantes de verdad («papá y mamá», «los abuelos» o quien tú escribas).",
+          "Recuerda un momento mágico que vivisteis juntos, si quieres: «¿te acuerdas de la bici roja que apareció en el salón?».",
+          "Le encarga guardar el secreto para sus hermanos pequeños, con su nombre.",
+        ],
+      },
+      {
+        h2: "Su nombramiento de Paje Real",
+        paragraphs: [
+          "Con la carta va un nombramiento oficial, en papel de pergamino, con su nombre, el sello de lacre y las firmas de Melchor, Gaspar y Baltasar. Muchas familias lo guardan como recuerdo del día en que se hizo mayor. También hay versión de Papá Noel, que le nombra Elfo Honorario o Elfa Honoraria.",
+        ],
+      },
+      {
+        h2: "Cuándo y cómo dársela",
+        paragraphs: [
+          "Suele funcionar entre los 7 y los 10 años, cuando ya duda o lo ha oído en el cole. Elige un momento tranquilo, dale la carta y quédate a su lado mientras la lee: tendrá preguntas, y está bien. Después, podéis preparar juntos la sorpresa de sus hermanos.",
+        ],
+        links: ["carta-de-los-reyes-magos-personalizada", "regalos-de-reyes-para-ninos"],
+      },
+    ],
+    faq: [
+      { q: "¿A qué edad se cuenta la verdad sobre los Reyes Magos?", a: "No hay una edad exacta. La mayoría de niños lo descubre entre los 7 y los 10 años; lo importante es contárselo cuando pregunta de verdad y con cariño." },
+      { q: "¿La puedo personalizar?", a: "Sí: su nombre (o el de varios hermanos), su edad, quién ha ayudado siempre en casa, los hermanos pequeños a los que guardar el secreto y un recuerdo vuestro. Ves la carta entera gratis antes de pagar." },
+      { q: "¿Cuánto cuesta?", a: "4,99 €, con el nombramiento de Paje Real para cada peque. Se descarga en PDF al momento." },
+    ],
+    related: ["carta-de-los-reyes-magos-personalizada", "carta-de-papa-noel-personalizada", "regalos-de-reyes-para-ninos"],
+  },
+  {
+    slug: "diploma-de-los-reyes-magos",
+    label: "Diploma de los Reyes Magos",
+    title: "Diploma de los Reyes Magos para imprimir",
+    description:
+      "Diploma Real de Buen Comportamiento firmado por los Reyes Magos, con el nombre de tu peque y lo que ha hecho bien. Va con su carta y se imprime hoy.",
+    eyebrow: "Diploma de los Reyes Magos",
+    h1: "El Diploma Real de Buen Comportamiento, con su nombre",
+    intro:
+      "Un diploma en papel de pergamino, firmado por Melchor, Gaspar y Baltasar, con su nombre en caligrafía, sus logros del año («Ayuda en casa», «Valentía», «Generosidad») y el sello de lacre de Oriente. Viene junto a una carta personalizada de los Reyes que le contesta por su nombre.",
+    product: "letter",
+    visual: "letter",
+    cta: "Crear su diploma y su carta",
+    sections: [
+      {
+        h2: "Qué pone el diploma",
+        bullets: [
+          "«Sus Majestades los Reyes Magos de Oriente conceden este diploma a…» y su nombre en grande.",
+          "Hasta cuatro insignias con lo que ha hecho bien este año, elegidas por ti.",
+          "La fecha de la noche de Reyes, el sello de lacre y las tres firmas.",
+        ],
+        paragraphs: ["Un recuerdo para colgar en su cuarto:"],
+      },
+      {
+        h2: "Para cada hermano",
+        paragraphs: [
+          "Si pones varios peques en la carta, cada uno recibe su propio diploma con su nombre. Si firma un solo Rey, el diploma lo concede él. Y en la versión de Papá Noel se convierte en el Certificado Oficial de la Lista de Niños Buenos.",
+        ],
+        links: ["carta-de-los-reyes-magos-personalizada", "carta-de-papa-noel-personalizada"],
+      },
+      {
+        h2: "Cómo imprimirlo",
+        paragraphs: [
+          "El diploma va en A4 apaisado. En papel de 160 a 200 g o cartulina fina queda perfecto para enmarcar. Si quieres ahorrar tinta, elige el fondo blanco: el marco dorado, las coronas y el sello se mantienen.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "¿Se puede comprar solo el diploma?", a: "Va siempre con la carta personalizada de los Reyes, la etiqueta del sobre y los sellos, todo por 4,99 €." },
+      { q: "¿Puedo ver cómo queda antes de pagar?", a: "Sí. En el editor ves la carta y el diploma con su nombre, con una marca de agua que desaparece al comprar." },
+      { q: "¿Lleva publicidad?", a: "No. Ni el diploma ni la carta llevan logotipos ni direcciones web." },
+    ],
+    related: ["carta-de-los-reyes-magos-personalizada", "regalos-de-reyes-para-ninos", "carta-de-los-reyes-magos-para-decir-la-verdad"],
   },
 ];
 

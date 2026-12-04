@@ -107,6 +107,7 @@ export const EDITOR_PATHS = {
   "/crear/periodico": "newspaper",
   "/crear/escape-room": "escape",
   "/crear/libro-colorear": "coloring",
+  "/crear/carta-reyes-magos": "letter",
 } as const;
 
 const BOTS = /bot|crawl|spider|slurp|headless|lighthouse|curl|wget|python|node-fetch|axios/i;

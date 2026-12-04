@@ -2,7 +2,7 @@ import Stripe from "stripe";
 import { config } from "../config";
 import { getStore } from "../store";
 import { HttpError, saveProject, type Project } from "../projects";
-import { PACK, PRODUCTS, PRODUCT_IDS, formatEur, type ProductId, type SkuId } from "../products/catalog";
+import { PACK, PACK_PRODUCTS, PRODUCTS, inPack, formatEur, type ProductId, type SkuId } from "../products/catalog";
 import { getPrices, findPromo, type Promo } from "../settings";
 import { randomId, sign, verify } from "../security/tokens";
 import { bump, track } from "../analytics";
@@ -88,12 +88,13 @@ export async function startCheckout(opts: { project: Project; sku: SkuId; promoC
   if (!opts.consent) throw new HttpError(400, "Debes aceptar el suministro inmediato del contenido digital para continuar.");
   if (project.status === "paid") throw new HttpError(409, "Este proyecto ya está pagado.");
   if (sku !== "pack" && sku !== project.product) throw new HttpError(400, "Producto no válido para este proyecto.");
+  if (sku === "pack" && !inPack(project.product)) throw new HttpError(400, "Este regalo no forma parte del pack de 3.");
   const mode = paymentsMode();
   if (mode === "off") throw new HttpError(503, "Los pagos todavía no están configurados. Vuelve pronto.");
 
   const { list, amount, promo } = await quote(sku, opts.promoCode);
   const items: OrderItem[] =
-    sku === "pack" ? PRODUCT_IDS.map((p) => ({ product: p, projectId: p === project.product ? project.id : null })) : [{ product: sku, projectId: project.id }];
+    sku === "pack" ? PACK_PRODUCTS.map((p) => ({ product: p, projectId: p === project.product ? project.id : null })) : [{ product: sku, projectId: project.id }];
   const id = "ord_" + randomId(10);
   const order: Order = {
     id,
