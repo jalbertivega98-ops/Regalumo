@@ -1,6 +1,7 @@
 import type { SeoPage } from "@/content/seo";
 import { config } from "@/lib/config";
 import { PRODUCTS } from "@/lib/products/catalog";
+import { exampleSrc, examplesFor } from "@/content/newspaper-examples";
 
 /** Datos estructurados (schema.org) compartidos por las páginas públicas. */
 
@@ -61,7 +62,11 @@ export function landingJsonLd(page: SeoPage, prices: Record<string, number>) {
       name: product.name,
       description: product.short,
       sku: product.id,
-      image: `${config.siteUrl}/og/${page.slug}`,
+      // Imagen para compartir y, en el periódico, las portadas de ejemplo (Google las puede mostrar en la ficha).
+      image: [
+        `${config.siteUrl}/og/${page.slug}`,
+        ...(page.product === "newspaper" ? examplesFor(page.slug).map((ex) => `${config.siteUrl}${exampleSrc(ex.id)}`) : []),
+      ],
       brand: { "@type": "Brand", name: config.siteName },
       url,
       offers: {

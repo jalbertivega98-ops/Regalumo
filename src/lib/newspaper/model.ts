@@ -205,9 +205,16 @@ export function compose(d: NewspaperData) {
     anecdotes: d.anecdotes.filter((a) => a.title.trim() || a.text.trim()),
     messages: d.messages.filter((m) => m.text.trim()),
     dates: d.dates.filter((x) => x.label.trim() || x.date.trim()),
+    datesTitle: datesTitle(d.dates),
     occasion: OCCASIONS[d.occasion],
     yearBox: yearBox(d),
   };
+}
+
+/** Si todas las fechas son horas («12:30 Ceremonia»), la sección es el programa del día (bodas, fiestas). */
+export function datesTitle(dates: NewspaperData["dates"]) {
+  const filled = dates.map((x) => x.date.trim()).filter(Boolean);
+  return filled.length > 0 && filled.every((t) => /^\d{1,2}(:|\.|h)\d{2}( ?h)?$/i.test(t)) ? "Programa del día" : "Fechas para recordar";
 }
 
 function yearBox(d: NewspaperData) {

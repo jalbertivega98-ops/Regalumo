@@ -167,7 +167,7 @@ function NewspaperDoc({ d, photos, watermark, density, fill }: { d: NewspaperDat
           <View style={{ width: 210, paddingLeft: 14, borderLeftWidth: 1, borderLeftColor: t.rule }}>
             {c.dates.length > 0 && (
               <View style={{ marginBottom: 12 }}>
-                <Text style={sectionTitle}>Fechas para recordar</Text>
+                <Text style={sectionTitle}>{c.datesTitle}</Text>
                 {c.dates.map((x, i) => (
                   <View key={i} style={{ flexDirection: "row", marginBottom: 4 }}>
                     <Text style={{ fontFamily: t.head.family, fontWeight: 700, fontSize: 11, width: 58 }}>{x.date}</Text>

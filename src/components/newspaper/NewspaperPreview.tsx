@@ -219,7 +219,7 @@ export function NewspaperPreview({
           <div style={{ width: 210, paddingLeft: 14, borderLeft: `1px solid ${t.rule}` }}>
             {c.dates.length > 0 && (
               <div style={{ marginBottom: 12 }}>
-                <div style={sectionTitle}>Fechas para recordar</div>
+                <div style={sectionTitle}>{c.datesTitle}</div>
                 {c.dates.map((x, i) => (
                   <div key={i} style={{ display: "flex", marginBottom: 4 }}>
                     <div style={{ fontFamily: t.head.css, fontWeight: 700, fontSize: 11, width: 58 }}>{x.date}</div>

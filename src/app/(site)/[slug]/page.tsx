@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SEO_PAGES, getSeoPage } from "@/content/seo";
@@ -15,6 +16,7 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/seo/meta";
 import { landingJsonLd } from "@/lib/seo/jsonld";
+import { exampleSrc, examplesFor } from "@/content/newspaper-examples";
 
 /** Formato del archivo, para el resumen de arriba (lo primero que busca quien compara). */
 const QUICK_FORMAT: Record<string, string> = {
@@ -106,6 +108,26 @@ export default async function SeoLanding({ params }: { params: Promise<{ slug: s
       {page.visual === "all" && (
         <section className="mx-auto max-w-7xl px-4 pb-12">
           <ProductCards prices={prices} />
+        </section>
+      )}
+
+      {page.visual === "newspaper" && (
+        <section className="mx-auto max-w-7xl px-4 pb-12" aria-labelledby="ejemplos">
+          <h2 id="ejemplos" className="font-display text-3xl font-bold">Ejemplos de portadas</h2>
+          <p className="mt-2 text-lg text-ink-soft">Así queda el PDF A3, hecho con este mismo editor. Los datos son inventados; las noticias del año son reales.</p>
+          {/* En el móvil, carrusel horizontal: tres portadas A3 seguidas ocuparían demasiado. */}
+          <ul className="-mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0">
+            {examplesFor(page.slug).map((ex) => (
+              <li key={ex.id} className="w-[72%] shrink-0 snap-start sm:w-auto">
+                <figure>
+                  <a href={exampleSrc(ex.id)} className="block overflow-hidden rounded-xl border border-line shadow-sm">
+                    <Image src={exampleSrc(ex.id)} alt={ex.alt} width={900} height={1273} sizes="(min-width: 640px) 30vw, 100vw" className="h-auto w-full" />
+                  </a>
+                  <figcaption className="mt-2 text-sm text-ink-soft">{ex.caption}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 
