@@ -34,6 +34,8 @@ export function SiteFooter() {
             <li><Link href="/regalos-de-navidad-personalizados">Regalos de Navidad</Link></li>
             <li><Link href="/regalos-de-reyes-para-ninos">Regalos de Reyes para niños</Link></li>
             <li><Link href="/carta-de-los-reyes-magos-personalizada">Carta de los Reyes Magos</Link></li>
+            <li><Link href="/carta-a-los-reyes-magos-para-imprimir">Carta a los Reyes para imprimir gratis</Link></li>
+            <li><Link href="/carta-a-papa-noel-para-imprimir">Carta a Papá Noel para imprimir gratis</Link></li>
             <li><Link href="/carta-de-papa-noel-personalizada">Carta de Papá Noel</Link></li>
             <li><Link href="/carta-de-los-reyes-magos-para-decir-la-verdad">Carta para decir la verdad</Link></li>
             <li><Link href="/regalo-para-abuelos-personalizado">Regalo para abuelos</Link></li>

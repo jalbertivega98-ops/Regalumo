@@ -1,7 +1,8 @@
 import { SEO_PAGES } from "@/content/seo";
+import { FREE_LETTER_PAGES } from "@/content/free-letter";
 import { EDITOR_PATHS } from "./traffic";
 
-const STATIC = new Set(["/", "/crear", "/mis-pedidos", ...Object.keys(EDITOR_PATHS), ...SEO_PAGES.map((p) => `/${p.slug}`)]);
+const STATIC = new Set(["/", "/crear", "/mis-pedidos", ...Object.keys(EDITOR_PATHS), ...SEO_PAGES.map((p) => `/${p.slug}`), ...FREE_LETTER_PAGES.map((p) => `/${p.slug}`)]);
 
 /**
  * Página pública conocida para las estadísticas, o «otras». Las páginas de pedido se agrupan
@@ -24,6 +25,6 @@ export function pageLabel(key: string) {
   if (key === "/legal") return "Textos legales";
   if (key === "/mis-pedidos") return "Mis pedidos";
   if (key === "otras") return "Otras";
-  const editor: Record<string, string> = { "/crear/periodico": "Editor del periódico", "/crear/escape-room": "Editor del escape room", "/crear/libro-colorear": "Editor del libro para colorear" };
+  const editor: Record<string, string> = { "/crear/periodico": "Editor del periódico", "/crear/escape-room": "Editor del escape room", "/crear/libro-colorear": "Editor del libro para colorear", "/crear/carta-reyes-magos": "Editor de la carta" };
   return editor[key] ?? key;
 }

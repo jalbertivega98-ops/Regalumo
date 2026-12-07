@@ -124,7 +124,8 @@ export function LetterEditor() {
   const [start, setStart] = useState(() => ({
     sender: (SENDER_IDS as string[]).includes(params.get("de") ?? "") ? (params.get("de") as SenderId) : ("reyes" as SenderId),
     kind: params.get("tipo") === "verdad" ? ("verdad" as KindId) : ("ilusion" as KindId),
-    child: { name: "", gender: "nina", age: "" } as Child,
+    // Desde la plantilla gratis llega ya el nombre que escribieron allí (?nombre=).
+    child: { name: (params.get("nombre") ?? "").replace(/[^\p{L}\p{M} '’.-]/gu, "").trim().slice(0, 24), gender: "nina", age: "" } as Child,
   }));
 
   // Carta ya cargada (p. ej. recién creada): no se vuelve a pedir, para no pisar lo que se está escribiendo.

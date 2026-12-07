@@ -166,3 +166,22 @@ test("el vídeo mágico retirado redirige de forma permanente", async ({ request
   const c = await request.get("/crear/video-magico", { maxRedirects: 0 });
   expect(c.headers()["location"]).toBe("/crear");
 });
+
+test("plantilla gratis de carta: se descarga con el nombre y lleva a la carta de respuesta", async ({ page }) => {
+  await page.goto("/carta-a-los-reyes-magos-para-imprimir");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Carta a los Reyes Magos para imprimir");
+  await page.getByRole("button", { name: "🎅 Papá Noel" }).click();
+  await page.getByLabel("Su nombre (opcional)").fill("Iván");
+  await page.getByRole("button", { name: "Blanco (ahorra tinta)" }).click();
+  await expect(page.locator('img[src*="plantilla-carta-noel-blanco-1"]')).toBeVisible();
+  const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("link", { name: "Descargar gratis (PDF)" }).click()]);
+  expect(dl.suggestedFilename()).toBe("carta-para-papa-noel.pdf");
+  const bytes = await (await import("fs")).promises.readFile((await dl.path())!);
+  expect(bytes.subarray(0, 5).toString()).toBe("%PDF-");
+  await expect(page.getByRole("status")).toContainText("Listo");
+  await expect(page.getByRole("link", { name: /Compartir por WhatsApp/ })).toHaveAttribute("href", /wa\.me.*utm_source%3Dwhatsapp/);
+  // El nombre y Papá Noel pasan a la carta de respuesta.
+  await page.getByRole("link", { name: "mira cómo queda gratis" }).click();
+  await expect(page).toHaveURL(/\/crear\/carta-reyes-magos\?de=papanoel&nombre=Iv%C3%A1n/);
+  await expect(page.locator('input[value="Iván"]').first()).toBeVisible();
+});
