@@ -100,6 +100,11 @@ export default async function Visitas({ searchParams }: { searchParams: Promise<
         <Stat label="Desde el móvil" value={fmtPct(mobile, devices)} note={devices ? `${mobile} de ${devices} visitas` : undefined} />
         <Stat label="Compran" value={fmtPct(t("f:paid"), funnelVisits)} note={`${t("f:paid")} compras de ${funnelVisits} visitas`} />
       </section>
+      {t("free:carta") > 0 && (
+        <p className="card p-4 text-sm">
+          📄 <b>{t("free:carta")}</b> plantillas gratis de carta descargadas ({t("free:carta:reyes")} Reyes · {t("free:carta:noel")} Papá Noel). Cada una es una familia que puede comprar la carta de respuesta.
+        </p>
+      )}
 
       <section>
         <h2 className="mb-3 font-display text-xl font-bold">Embudo: dónde se queda la gente</h2>

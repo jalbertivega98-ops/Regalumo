@@ -14,6 +14,7 @@ import { EscapeShowcase } from "@/components/showcase/EscapeShowcase";
 import { escapeSample } from "@/components/showcase/samples";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
+import { christmasCountdown } from "@/lib/christmas";
 
 export const revalidate = 300;
 
@@ -90,7 +91,9 @@ const TRUST = [
 export default async function Home() {
   const prices = await getPrices();
   const sample = escapeSample("numbers");
-  const christmas = isChristmasSeason(new Date());
+  const now = new Date();
+  const christmas = isChristmasSeason(now);
+  const countdown = christmasCountdown(now);
   return (
     <>
       <JsonLd
@@ -111,8 +114,8 @@ export default async function Home() {
                 href="/regalos-de-navidad-personalizados"
                 className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-sm font-semibold shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
               >
-                <span aria-hidden>🎄</span>
-                Regalos de Navidad sin esperar envíos
+                <span aria-hidden>{countdown.icon}</span>
+                {countdown.text}<span className="hidden sm:inline"> · sin esperar envíos</span>
                 <span aria-hidden className="text-coral-dark">→</span>
               </Link>
             ) : (
@@ -169,6 +172,11 @@ export default async function Home() {
           </ul>
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
             <a href="#ejemplos" className="font-bold underline decoration-sun decoration-[3px] underline-offset-4 hover:decoration-coral">Ver ejemplos reales ↓</a>
+            {christmas && (
+              <Link href="/carta-a-los-reyes-magos-para-imprimir" className="font-bold underline decoration-mint decoration-[3px] underline-offset-4 hover:decoration-coral">
+                Gratis: carta para los Reyes para imprimir
+              </Link>
+            )}
             <span className="text-ink-soft">Pago único · PDF de alta calidad · Los 3 por {formatEur(prices.pack)}</span>
           </div>
         </div>
